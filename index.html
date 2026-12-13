@@ -6256,8 +6256,8 @@ Object.keys(FORM_CONFIG).forEach(function(id){
   var _d=new Date(), today=_d.getFullYear()+'-'+(_d.getMonth()+1)+'-'+_d.getDate();
   var END2=new Date('2026-12-31T23:59:00+09:00'), syp=document.getElementById('syp'), dks=document.getElementById('dks'), hide2=null;
   try{hide2=localStorage.getItem('sypHide');}catch(e){}
-  var dksOn = FORCE_SHOW || (new Date()<END && hide!==today);
-  var sypOn = new Date()<END2 && hide2!==today;
+  var dksOn = false; // 12/13: 새 강사 팝업 2개(#tp-wrap)로 교체
+  var sypOn = false; // 12/13: 새 강사 팝업 2개(#tp-wrap)로 교체
   if(!dksOn) dks.classList.add('off');
   if(sypOn) syp.classList.add('on');
   if(dksOn && sypOn) wrap.classList.add('both');
@@ -6283,6 +6283,134 @@ Object.keys(FORM_CONFIG).forEach(function(id){
     dks.classList.add('off'); if(timer) clearInterval(timer); sync(); }
   document.getElementById('dks-close').onclick=close;
   wrap.onclick=function(e){ if(e.target!==wrap) return; if(!dks.classList.contains('off')) close(); else closeSyp(); };
+})();
+</script>
+<!-- 2026-12-13 송도 1타 강사 팝업 2개: 무료 공개강의 신청 · 수강 신청 (선생님별로 누름) -->
+<style>
+#tp-wrap{position:fixed;inset:0;z-index:99998;display:none;align-items:center;justify-content:center;gap:18px;padding:14px;background:rgba(15,23,41,.58);overflow-y:auto;font-family:'IBM Plex Sans KR','Pretendard',sans-serif}
+#tp-wrap *{box-sizing:border-box;margin:0;padding:0}
+#tp-wrap .tp{width:min(410px,100%);max-height:94vh;display:none;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.32);color:#0F1729;letter-spacing:-.01em}
+#tp-wrap .tp.on{display:flex}
+#tp-wrap .th{padding:22px 22px 18px;color:#fff}
+#tp-wrap .tp-free .th{background:linear-gradient(135deg,#D21F26,#A8141B)}
+#tp-wrap .tp-enr .th{background:linear-gradient(135deg,#1B2B6B,#0F1A46)}
+#tp-wrap .th small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;opacity:.8}
+#tp-wrap .th h3{font-size:27px;font-weight:800;margin-top:5px;letter-spacing:-.03em;line-height:1.2}
+#tp-wrap .th p{font-size:13px;margin-top:6px;opacity:.9;line-height:1.5}
+#tp-wrap .tb{flex:1;min-height:0;overflow-y:auto;padding:14px 16px 4px}
+#tp-wrap .hint{font-size:12.5px;color:#6B7380;font-weight:600;margin:0 4px 10px}
+/* 무료 공개강의: 선생님 줄 */
+#tp-wrap .fr{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:#fff;border:1px solid #ECDCDC;border-radius:16px;padding:12px 14px 12px 12px;margin-bottom:10px;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s,transform .15s}
+#tp-wrap .fr:hover{border-color:#D21F26;box-shadow:0 6px 18px rgba(210,31,38,.13);transform:translateY(-1px)}
+#tp-wrap .fr img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;flex:none;background:#F2F2F4}
+#tp-wrap .fr .ti{flex:1;min-width:0}
+#tp-wrap .sj{display:inline-block;font-size:11px;font-weight:700;border-radius:10px;padding:2px 8px;background:#FDECEC;color:#C21A21}
+#tp-wrap .fr b{display:block;font-size:18px;font-weight:800;margin-top:3px;line-height:1.3}#tp-wrap .fr .ti *{line-height:1.35}#tp-wrap .fr .dt{white-space:nowrap}
+#tp-wrap .fr .dt{display:block;font-size:14px;font-weight:800;color:#C21A21;margin-top:2px}
+#tp-wrap .fr .tg{display:block;font-size:12px;color:#6B7380;margin-top:2px;line-height:1.4}
+#tp-wrap .ar{flex:none;font-size:13px;font-weight:800;color:#fff;background:#D21F26;border-radius:999px;padding:8px 12px;white-space:nowrap}
+#tp-wrap .pl{font-size:12.5px;color:#4B5563;line-height:1.6;background:#F7F7F9;border-radius:12px;padding:10px 12px;margin:2px 0 6px}
+#tp-wrap .pl b{color:#0F1729}
+/* 수강 신청: 선생님 카드 2줄 */
+#tp-wrap .eg{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+#tp-wrap .ec{display:flex;flex-direction:column;align-items:stretch;text-align:left;background:#fff;border:1px solid #E3E6EB;border-radius:14px;overflow:hidden;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s,transform .15s}
+#tp-wrap .ec:hover{border-color:#1B2B6B;box-shadow:0 6px 18px rgba(27,43,107,.15);transform:translateY(-1px)}
+#tp-wrap .ec img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:top;background:#F2F2F4;display:block}
+#tp-wrap .ec .ei{padding:8px 9px 9px}
+#tp-wrap .ec .sj{background:#E8ECF8;color:#1B2B6B}
+#tp-wrap .ec b{display:block;font-size:15.5px;font-weight:800;margin-top:3px}
+#tp-wrap .ec .tg{display:block;font-size:11px;color:#C21A21;font-weight:700;line-height:1.35;margin-top:2px;min-height:30px}
+#tp-wrap .ec .go{display:block;text-align:center;font-size:12px;font-weight:800;color:#fff;background:#1B2B6B;border-radius:8px;padding:6px 0;margin-top:6px}
+#tp-wrap .tf{padding:10px 18px 12px;border-top:1px solid #E3E6EB}
+#tp-wrap .tel{display:block;text-align:center;font-size:13px;font-weight:700;color:#0F1729;text-decoration:none!important;padding:4px 0 8px}
+#tp-wrap .tel::before{display:none!important}
+#tp-wrap .bar{display:flex;justify-content:space-between;align-items:center;color:#6B7380;font-size:12.5px}
+#tp-wrap .bar label{display:flex;gap:6px;align-items:center;cursor:pointer}
+#tp-wrap .bar button{background:none;border:0;color:#0F1729;font:600 12.5px inherit;cursor:pointer}
+@media(max-width:879px){
+  #tp-wrap{flex-direction:column;justify-content:flex-start;align-items:center;padding:12px 10px 30px;gap:12px}
+  #tp-wrap .tp{max-height:none;flex:none}
+  #tp-wrap .tb{overflow:visible}
+  #tp-wrap .th{padding:18px 18px 14px}#tp-wrap .th h3{font-size:23px}
+  #tp-wrap .fr{padding:10px 10px 10px 10px;gap:10px}#tp-wrap .fr img{width:54px;height:54px}#tp-wrap .fr b{font-size:16.5px}#tp-wrap .fr .dt{font-size:13px}#tp-wrap .ar{padding:7px 10px;font-size:12px}#tp-wrap .ec b{font-size:14px}
+}
+@media(min-width:880px){#tp-wrap .tp{height:min(790px,94vh)}#tp-wrap .tp-free .tb{display:flex;flex-direction:column}#tp-wrap .tp-free .tb>div{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}#tp-wrap .fr{padding:16px 16px 16px 14px;margin:0}#tp-wrap .fr img{width:84px;height:84px}#tp-wrap .fr b{font-size:19px}#tp-wrap .fr .dt{font-size:15px}#tp-wrap .pl{margin:12px 0 10px}}
+@media(max-width:360px){#tp-wrap .eg{grid-template-columns:repeat(2,1fr)}}
+</style>
+<div id="tp-wrap" role="dialog" aria-label="송도 1타 강사 무료 공개강의·수강 신청">
+  <section class="tp tp-free" id="tp-free" aria-label="무료 공개강의 신청">
+    <div class="th"><small>FREE OPEN CLASS · 송도</small><h3>무료 공개강의<br>신청하기</h3><p>듣고 싶은 선생님을 누르면 바로 신청서가 열립니다.</p></div>
+    <div class="tb"><div id="tp-flist"></div>
+      <p class="pl"><b>장소</b> 송도센트럴파크점(맥도날드) 건물 6층 · 김엄마 관리형 독서실 건물<br><b>문의</b> 010-6463-5830 · 여러 수업 함께 신청 가능</p></div>
+    <div class="tf"><div class="bar"><label><input type="checkbox" class="tp-today"> 오늘 하루 보지 않기</label><button type="button" class="tp-x">닫기 ✕</button></div></div>
+  </section>
+  <section class="tp tp-enr" id="tp-enr" aria-label="수강 신청">
+    <div class="th"><small>1타 강사 송도 현장 강의 · 12월 개강</small><h3>수강 신청하기</h3><p>인강 화면이 아닌 강의실에서, 대치 1타 강사진이 직접 가르칩니다.</p></div>
+    <div class="tb"><p class="hint">선생님을 누르면 수강 신청서가 열립니다.</p><div class="eg" id="tp-elist"></div></div>
+    <div class="tf"><a class="tel" href="tel:01064635830">전화 수강 문의 010-6463-5830</a><div class="bar"><label><input type="checkbox" class="tp-today"> 오늘 하루 보지 않기</label><button type="button" class="tp-x">닫기 ✕</button></div></div>
+  </section>
+</div>
+<script>
+(function(){
+  var IMG = 'https://doksuri.co.kr/img/teachers/';  // 사진 위치
+  var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeWS6Y2fjrotVtqXW5IoeGFCBApA42q6ASnSnSwVRMjQ4Zm4g/viewform?usp=pp_url&entry.415306491=';
+  var END = new Date('2026-12-31T23:59:00+09:00');
+  // 무료 공개강의 — opt 는 구글폼 체크 항목 글자와 똑같아야 미리 체크됨. till 지나면 자동으로 빠짐
+  var FREE = [
+    {n:'권현석',s:'수학',p:'권현석',d:'12/19(토) 13:00 - 16:00',t:'킬러도 개념으로 뚫는다 · 서울대 졸업',till:'2026-12-19T16:00:00+09:00',opt:'12/19(토) 13:00~16:00 — 권현석 T 2028 수능수학 무료 공개수업'},
+    {n:'신연우',s:'수학',p:'신연우',d:'12/20(일) 19:00 - 22:00',t:'만점을 당연하게, 하방은 92점',till:'2026-12-20T22:00:00+09:00',opt:'12/20(일) 19:00~22:00 — 신연우T 2028 수능수학 무료 공개수업'},
+    {n:'류성훈',s:'국어',p:'류성훈',d:'12/26(토) 14:00 - 17:00',t:'4등급을 1등급으로, 1등급을 만점으로',till:'2026-12-26T17:00:00+09:00',opt:'12/26(토) 14:00~17:00 — 류성훈T 국어 무료 공개수업'}
+  ];
+  // 수강 신청 — b 는 예약창 과목 칸
+  var ENR = [
+    {k:'ryu',n:'류성훈',s:'국어',b:'국어',p:'류성훈',t:'4등급을 1등급으로, 1등급을 만점으로'},
+    {k:'kwon',n:'권현석',s:'수학',b:'수학',p:'권현석',t:'킬러도 개념으로 뚫는다'},
+    {k:'shin',n:'신연우',s:'수학',b:'수학',p:'신연우',t:'만점을 당연하게, 하방은 92점'},
+    {k:'jung',n:'함정민',s:'영어',b:'영어',p:'정민',t:'듣다 보니 1등급, 최소 투자 최대 효과'},
+    {k:'lee',n:'이예섭',s:'통합사회',b:'탐구',p:'이예섭',t:'강남대성학원 연속 강의평가 1위'},
+    {k:'hong',n:'홍진수',s:'통합과학',b:'탐구',p:'홍진수',t:'공부는 가볍게, 성적은 확실하게'}
+  ];
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function enroll(e){
+    var memo='[수강 신청] '+e.n+'T '+e.s+' — 1타 강사 송도 현장 강의';
+    if(window.openClassBook){ window.openClassBook(e.b,memo); try{ document.getElementById('bk-title').textContent='수강 신청 — '+e.n+'T '+e.s; document.querySelector('#bk-form button[type=submit]').textContent='수강 신청하기'; }catch(err){} }
+    else window.open('https://doksuri.co.kr/?enroll='+e.k,'_blank');
+  }
+  // 다른 사이트(김엄마 등)에서 넘어온 ?enroll= 처리
+  window.addEventListener('load',function(){ try{ var q=new URLSearchParams(location.search).get('enroll'); if(!q) return;
+    ENR.forEach(function(e){ if(e.k===q && window.openClassBook){ setTimeout(function(){ hideAll(); enroll(e); },300); } }); }catch(err){} });
+
+  var now=new Date(), wrap=document.getElementById('tp-wrap'), fEl=document.getElementById('tp-free'), eEl=document.getElementById('tp-enr');
+  var fl=document.getElementById('tp-flist'), el=document.getElementById('tp-elist');
+  var free=FREE.filter(function(x){return now<new Date(x.till);});
+  free.forEach(function(x){
+    var b=document.createElement('button'); b.type='button'; b.className='fr';
+    b.innerHTML='<img src="'+IMG+encodeURIComponent(x.p)+'.jpg?v=1129a" alt="'+esc(x.n)+' 선생님"><span class="ti"><span class="sj">'+esc(x.s)+'</span><b>'+esc(x.n)+'T <small style="font-size:13px;font-weight:700;color:#6B7380">무료 공개강의</small></b><span class="dt">'+esc(x.d)+'</span><span class="tg">'+esc(x.t)+'</span></span><span class="ar">신청 →</span>';
+    b.onclick=function(){ window.open(FORM+encodeURIComponent(x.opt),'_blank'); };
+    fl.appendChild(b);
+  });
+  ENR.forEach(function(x){
+    var b=document.createElement('button'); b.type='button'; b.className='ec';
+    b.innerHTML='<img src="'+IMG+encodeURIComponent(x.p)+'.jpg?v=1129a" alt="'+esc(x.n)+' 선생님" loading="lazy"><span class="ei"><span class="sj">'+esc(x.s)+'</span><b>'+esc(x.n)+'</b><span class="tg">'+esc(x.t)+'</span><span class="go">수강신청</span></span>';
+    b.onclick=function(){ hideAll(); enroll(x); };
+    el.appendChild(b);
+  });
+
+  var _d=new Date(), today=_d.getFullYear()+'-'+(_d.getMonth()+1)+'-'+_d.getDate(), hide=null;
+  try{hide=localStorage.getItem('tpHide');}catch(err){}
+  if(now>END || hide===today) return;
+  if(free.length) fEl.classList.add('on');
+  eEl.classList.add('on');
+  wrap.style.display='flex';
+  function sync(){ if(!fEl.classList.contains('on') && !eEl.classList.contains('on')) wrap.style.display='none'; }
+  function hideAll(){ fEl.classList.remove('on'); eEl.classList.remove('on'); wrap.style.display='none'; }
+  [].forEach.call(wrap.querySelectorAll('.tp'),function(card){
+    card.querySelector('.tp-x').onclick=function(){
+      if(card.querySelector('.tp-today').checked){ try{localStorage.setItem('tpHide',today);}catch(err){} hideAll(); return; }
+      card.classList.remove('on'); sync(); };
+  });
+  wrap.addEventListener('click',function(ev){ if(ev.target===wrap) hideAll(); });
+  document.addEventListener('keydown',function(ev){ if(ev.key==='Escape' && wrap.style.display==='flex') hideAll(); });
 })();
 </script>
 <!-- ===== 팝업 끝 ===== -->

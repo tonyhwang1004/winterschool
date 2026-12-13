@@ -6363,17 +6363,17 @@ Object.keys(FORM_CONFIG).forEach(function(id){
   ];
   // 수강 신청 — b 는 예약창 과목 칸
   var ENR = [
-    {k:'ryu',n:'류성훈',s:'국어',b:'국어',p:'류성훈',t:'4등급을 1등급으로, 1등급을 만점으로'},
-    {k:'kwon',n:'권현석',s:'수학',b:'수학',p:'권현석',t:'킬러도 개념으로 뚫는다'},
-    {k:'shin',n:'신연우',s:'수학',b:'수학',p:'신연우',t:'만점을 당연하게, 하방은 92점'},
-    {k:'jung',n:'함정민',s:'영어',b:'영어',p:'정민',t:'듣다 보니 1등급, 최소 투자 최대 효과'},
-    {k:'lee',n:'이예섭',s:'통합사회',b:'탐구',p:'이예섭',t:'강남대성학원 연속 강의평가 1위'},
-    {k:'hong',n:'홍진수',s:'통합과학',b:'탐구',p:'홍진수',t:'공부는 가볍게, 성적은 확실하게'}
+    {k:'ryu',w:'매주 토 09:30 - 12:30',f1:'12/26(토) 09:30',n:'류성훈',s:'국어',b:'국어',p:'류성훈',t:'4등급을 1등급으로, 1등급을 만점으로'},
+    {k:'kwon',w:'매주 금 18:30 - 21:30',f1:'1/1(금) 18:30',n:'권현석',s:'수학',b:'수학',p:'권현석',t:'킬러도 개념으로 뚫는다'},
+    {k:'shin',w:'매주 일 19:00 - 22:00',f1:'12/27(일) 19:00',n:'신연우',s:'수학',b:'수학',p:'신연우',t:'만점을 당연하게, 하방은 92점'},
+    {k:'jung',w:'매주 목 19:00 - 22:00',f1:'12/31(목) 19:00',n:'함정민',s:'영어',b:'영어',p:'정민',t:'듣다 보니 1등급, 최소 투자 최대 효과'},
+    {k:'lee',w:'매주 토 19:00 - 22:00 · 일 09:30 - 12:30',f1:'12/26(토) 19:00',n:'이예섭',s:'통합사회',b:'탐구',p:'이예섭',t:'강남대성학원 연속 강의평가 1위'},
+    {k:'hong',w:'매주 월 18:30 - 21:30',f1:'12/28(월) 18:30',n:'홍진수',s:'통합과학',b:'탐구',p:'홍진수',t:'공부는 가볍게, 성적은 확실하게'}
   ];
   function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function enroll(e){
-    var memo='[수강 신청] '+e.n+'T '+e.s+' — 1타 강사 송도 현장 강의';
-    if(window.openClassBook){ window.openClassBook(e.b,memo); try{ document.getElementById('bk-title').textContent='수강 신청 — '+e.n+'T '+e.s; document.querySelector('#bk-form button[type=submit]').textContent='수강 신청하기'; }catch(err){} }
+    var memo='[수강 신청] '+e.n+'T '+e.s+' — '+e.w+' · 첫 수업 '+e.f1+' (송도)';
+    if(window.openClassBook){ window.openClassBook(e.b,memo); try{ document.getElementById('bk-title').textContent='수강 신청 — '+e.n+'T '+e.s; document.querySelector('#bk-wrap .hd span').innerHTML='<span style="display:block;font-size:15px;font-weight:800;color:#FFD21F;margin-top:2px">📅 첫 수업 '+e.f1+'</span><span style="display:block;font-size:14px;font-weight:700;color:#fff">🕘 '+e.w+'</span><span style="display:block;margin-top:4px">남겨 주시면 담당자가 연락드려 안내해 드립니다.</span>'; document.querySelector('#bk-form button[type=submit]').textContent='수강 신청하기'; }catch(err){} }
     else window.open('https://doksuri.co.kr/?enroll='+e.k,'_blank');
   }
   // 다른 사이트(김엄마 등)에서 넘어온 ?enroll= 처리

@@ -6287,6 +6287,10 @@ Object.keys(FORM_CONFIG).forEach(function(id){
 </script>
 <!-- 2026-12-13 송도 1타 강사 팝업 2개: 무료 공개강의 신청 · 수강 신청 (선생님별로 누름) -->
 <style>
+/* 12/15 영상 보는 법: 유튜브 자동 자막이 켜져 글씨가 겹칠 때 안내 */
+.ccn,#tp-wrap .tv p.ccn{margin:10px 0 0;padding:9px 12px;background:#FFF8E1;border:1px solid #F3DFA2;border-radius:10px;font-size:13px;font-weight:500;line-height:1.6;color:#3b3420;word-break:keep-all;text-align:left}
+.ccn b{font-weight:800}.ccn small{display:block;font-size:12px;color:#6b6248}
+.ccn .ccb,#tp-wrap .ccn .ccb{display:inline-block;background:#222;color:#fff;font-size:11px;font-weight:800;line-height:1;padding:3px 5px;border-radius:3px;vertical-align:1px}
 #tp-wrap{position:fixed;inset:0;z-index:99998;display:none;align-items:center;justify-content:center;gap:18px;padding:14px;background:rgba(15,23,41,.58);overflow-y:auto;font-family:'IBM Plex Sans KR','Pretendard',sans-serif}
 #tp-wrap *{box-sizing:border-box;margin:0;padding:0}
 #tp-wrap .tp{width:min(410px,100%);max-height:94vh;display:none;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.32);color:#0F1729;letter-spacing:-.01em}
@@ -6347,7 +6351,7 @@ Object.keys(FORM_CONFIG).forEach(function(id){
   </section>
   <section class="tp tp-enr" id="tp-enr" aria-label="수강 신청">
     <div class="th"><small>1타 강사 송도 현장 강의 · 12월 개강</small><h3>수강 신청하기</h3><p>인강 화면이 아닌 강의실에서, 대치 1타 강사진이 직접 가르칩니다.</p></div>
-    <div class="tb"><div class="tv"><p>12/13 설명회 영상 다시 보기</p><div><a href="https://youtu.be/KX7EiXuDySE" target="_blank" rel="noopener">▶ 류성훈T 국어</a><a href="https://youtu.be/g2k-_RZLkxs" target="_blank" rel="noopener">▶ 권현석T 수학</a><a href="https://youtu.be/DV_E5rQBIQk" target="_blank" rel="noopener">▶ 신연우T 수학</a><a href="https://youtu.be/44wCx3wvpo8" target="_blank" rel="noopener">▶ 정민T 영어</a><a href="https://youtu.be/lx2wuPJrLJY" target="_blank" rel="noopener">▶ 이예섭T 통합사회</a><a href="https://youtu.be/x8etqaWTgx4" target="_blank" rel="noopener">▶ 장문성 소장 입시전략</a></div></div><p class="hint">선생님을 누르면 수강 신청서가 열립니다.</p><div class="eg" id="tp-elist"></div></div>
+    <div class="tb"><div class="tv"><p>12/13 설명회 영상 다시 보기</p><div><a href="https://youtu.be/KX7EiXuDySE" target="_blank" rel="noopener">▶ 류성훈T 국어</a><a href="https://youtu.be/g2k-_RZLkxs" target="_blank" rel="noopener">▶ 권현석T 수학</a><a href="https://youtu.be/DV_E5rQBIQk" target="_blank" rel="noopener">▶ 신연우T 수학</a><a href="https://youtu.be/44wCx3wvpo8" target="_blank" rel="noopener">▶ 정민T 영어</a><a href="https://youtu.be/lx2wuPJrLJY" target="_blank" rel="noopener">▶ 이예섭T 통합사회</a><a href="https://youtu.be/x8etqaWTgx4" target="_blank" rel="noopener">▶ 장문성 소장 입시전략</a></div><p class="ccn"><b>글씨가 겹쳐 보이면</b> 영상을 한 번 누른 뒤 <b class="ccb">CC</b> 버튼을 눌러 주세요. 자동 자막이 꺼져 깨끗하게 보입니다. <small>(휴대폰은 화면 위쪽, PC는 오른쪽 아래)</small></p></div><p class="hint">선생님을 누르면 수강 신청서가 열립니다.</p><div class="eg" id="tp-elist"></div></div>
     <div class="tf"><a class="tel" href="tel:01064635830">전화 수강 문의 010-6463-5830</a><div class="bar"><label><input type="checkbox" class="tp-today"> 오늘 하루 보지 않기</label><button type="button" class="tp-x">닫기 ✕</button></div></div>
   </section>
 </div>

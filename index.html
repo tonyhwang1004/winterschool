@@ -5282,14 +5282,20 @@ const FORM_CONFIG = {
     if(!m) return;
     var btn = document.querySelector('.apply-type-btn[data-apply="'+m[1]+'"]');
     if(btn) btn.click();
+    신청서로();
+  }
+  /* 부드럽게 내려가면 중간에 멈추는 경우가 있어 바로 이동합니다 */
+  function 신청서로(){
     var sec = document.getElementById('application-8f');
-    if(sec){
-      var y = sec.getBoundingClientRect().top + window.pageYOffset - 80;
-      window.scrollTo({top:y, behavior:'smooth'});
-    }
+    if(sec) window.scrollTo({top: sec.getBoundingClientRect().top + window.pageYOffset - 80, behavior:'instant'});
   }
   window.addEventListener('hashchange', openByHash);
-  window.addEventListener('load', function(){ setTimeout(openByHash, 400); });
+  window.addEventListener('load', function(){ setTimeout(openByHash, 400);
+    /* 사진이 늦게 떠서 자리가 밀리면 한 번 더 맞춥니다 (그사이 손을 대셨으면 안 합니다) */
+    var 손댐 = false;
+    ['touchstart','wheel','keydown','mousedown'].forEach(function(k){ window.addEventListener(k, function(){ 손댐 = true; }, {once:true, passive:true}); });
+    setTimeout(function(){ if(!손댐 && /^#apply-/.test(location.hash)) 신청서로(); }, 1500);
+  });
 })();
 
 /* 관 선택 탭 */
@@ -6460,6 +6466,7 @@ Object.keys(FORM_CONFIG).forEach(function(id){
   var _d=new Date(), today=_d.getFullYear()+'-'+(_d.getMonth()+1)+'-'+_d.getDate(), hide=null;
   try{hide=localStorage.getItem('tpHide');}catch(err){}
   if(now>END || hide===today) return;
+  if(/^#apply-/.test(location.hash)) return; // 대기 신청서로 바로 온 분은 팝업이 신청서를 가리지 않게
   if(free.length) fEl.classList.add('on');
   eEl.classList.add('on');
   wrap.style.display='flex';

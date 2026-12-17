@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>김엄마 윈터스쿨 2차 등록 신청서</title>
-    <meta name="description" content="송도 김엄마 관리형독서실 윈터스쿨 신청. 희망 등원일 약 한 달 전부터 대기신청서를 작성할 수 있으며, 입실은 접수 순서가 아니라 희망 등원일 기준으로 순차 안내합니다.">
+    <title>송도 윈터스쿨 2027 겨울방학 | 김엄마 관리형독서실</title>
+    <link rel="canonical" href="https://www.kimmom.co.kr/winterschool/">
+    <meta name="description" content="송도 김엄마 관리형독서실 2027 윈터스쿨(1월 1일~2월 28일) 안내. 방학 이용료와 혜택을 확인하고 고3 수능관·고등 내신관·예비고1관 대기 신청을 하실 수 있습니다.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
@@ -197,9 +198,9 @@
         .info-list li {
             padding: 10px 0;
             border-bottom: 1px dashed var(--frost);
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
+            padding-left: 20px;
+            position: relative;
+            word-break: keep-all;
             font-size: 0.95rem;
             color: var(--text-muted);
         }
@@ -210,6 +211,9 @@
 
         .info-list li::before {
             content: '•';
+            position: absolute;
+            left: 0;
+            top: 8px;
             color: var(--accent);
             font-weight: bold;
             font-size: 1.2rem;
@@ -308,302 +312,21 @@
             border-radius: 2px;
         }
 
-        .form-group {
-            margin-bottom: 28px;
-        }
+        .fee-list { list-style: none; }
+        .fee-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--ice); }
+        .fee-list li:last-child { border-bottom: none; }
+        .fee-list small { display: block; color: var(--text-muted); font-size: 0.85rem; }
+        .fee-list b { color: var(--primary-dark); white-space: nowrap; }
+        .apply-lead { text-align: center; color: var(--text-muted); margin: -15px 0 22px; word-break: keep-all; }
+        .apply-links { display: grid; gap: 12px; }
+        .apply-links a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 22px; border-radius: 14px; background: var(--primary-dark); color: #fff; text-decoration: none; transition: background 0.2s ease; }
+        .apply-links a:hover, .apply-links a:focus-visible { background: var(--primary); }
+        .apply-links b { display: block; font-size: 1.1rem; }
+        .apply-links span { font-size: 0.92rem; word-break: keep-all; }
+        .apply-links i { font-style: normal; font-weight: 600; white-space: nowrap; }
+        .apply-tel { text-align: center; margin: 20px 0 0; color: var(--text-muted); }
+        .apply-tel a { color: var(--primary-dark); font-weight: 700; white-space: nowrap; }
 
-        .form-label {
-            display: block;
-            font-weight: 500;
-            color: var(--text-dark);
-            margin-bottom: 10px;
-            font-size: 0.95rem;
-        }
-
-        .required {
-            color: var(--error);
-            margin-left: 4px;
-        }
-
-        .form-input {
-            width: 100%;
-            padding: 14px 18px;
-            border: 2px solid var(--frost);
-            border-radius: 12px;
-            font-size: 1rem;
-            font-family: inherit;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
-            background: var(--snow);
-        }
-
-        .form-input:focus {
-            outline: none;
-            border-color: var(--primary-light);
-            box-shadow: 0 0 0 4px rgba(74, 124, 155, 0.1);
-            background: white;
-        }
-
-        .form-input::placeholder {
-            color: #aaa;
-        }
-
-        /* Checkbox Group */
-        .checkbox-group {
-            background: var(--snow);
-            border-radius: 12px;
-            padding: 8px;
-        }
-
-        .checkbox-item {
-            display: flex;
-            align-items: center;
-            padding: 14px 16px;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: background 0.3s ease;
-        }
-
-        .checkbox-item:hover {
-            background: var(--ice);
-        }
-
-        .checkbox-item input[type="checkbox"] {
-            display: none;
-        }
-
-        .checkbox-custom {
-            width: 22px;
-            height: 22px;
-            border: 2px solid var(--frost);
-            border-radius: 6px;
-            margin-right: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-            flex-shrink: 0;
-        }
-
-        .checkbox-item input[type="checkbox"]:checked + .checkbox-custom {
-            background: var(--primary);
-            border-color: var(--primary);
-        }
-
-        .checkbox-item input[type="checkbox"]:checked + .checkbox-custom::after {
-            content: '✓';
-            color: white;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .checkbox-label-content {
-            flex: 1;
-        }
-
-        .checkbox-label-main {
-            font-weight: 500;
-            color: var(--text-dark);
-        }
-
-        .checkbox-label-sub {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-top: 4px;
-        }
-
-        .price-tag {
-            background: var(--accent);
-            color: white;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            margin-left: 10px;
-        }
-
-        .discount-tag {
-            background: #E53935;
-            color: white;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            margin-left: 8px;
-        }
-
-        /* Radio Group */
-        .radio-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .radio-item {
-            flex: 1;
-            min-width: 120px;
-        }
-
-        .radio-item input[type="radio"] {
-            display: none;
-        }
-
-        .radio-label {
-            display: block;
-            padding: 14px 20px;
-            background: var(--snow);
-            border: 2px solid var(--frost);
-            border-radius: 12px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-weight: 500;
-        }
-
-        .radio-item input[type="radio"]:checked + .radio-label {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: white;
-            box-shadow: 0 4px 15px rgba(45, 90, 123, 0.3);
-        }
-
-        .radio-label:hover {
-            border-color: var(--primary-light);
-        }
-
-        /* Yes/No Toggle */
-        .toggle-group {
-            display: flex;
-            gap: 12px;
-        }
-
-        .toggle-item {
-            flex: 1;
-        }
-
-        .toggle-item input[type="radio"] {
-            display: none;
-        }
-
-        .toggle-label {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 16px 24px;
-            background: var(--snow);
-            border: 2px solid var(--frost);
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-weight: 500;
-        }
-
-        .toggle-item input[type="radio"]:checked + .toggle-label.yes {
-            background: linear-gradient(135deg, #4CAF50, #45a049);
-            border-color: #4CAF50;
-            color: white;
-        }
-
-        .toggle-item input[type="radio"]:checked + .toggle-label.no {
-            background: linear-gradient(135deg, #78909C, #607D8B);
-            border-color: #78909C;
-            color: white;
-        }
-
-        /* Section Divider */
-        .section-divider {
-            display: flex;
-            align-items: center;
-            margin: 35px 0;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        .section-divider::before,
-        .section-divider::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: var(--frost);
-        }
-
-        .section-divider span {
-            padding: 0 20px;
-            font-weight: 500;
-        }
-
-        /* Note Box */
-        .note-box {
-            background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
-            border-radius: 12px;
-            padding: 16px 20px;
-            margin-top: 10px;
-            font-size: 0.85rem;
-            color: #E65100;
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-        }
-
-        .note-box::before {
-            content: '⚠️';
-        }
-
-        /* Submit Button */
-        .submit-btn {
-            width: 100%;
-            padding: 18px 40px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            color: white;
-            border: none;
-            border-radius: 14px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            font-family: inherit;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            margin-top: 20px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .submit-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-            transition: left 0.5s ease;
-        }
-
-        .submit-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(45, 90, 123, 0.4);
-        }
-
-        .submit-btn:hover::before {
-            left: 100%;
-        }
-
-        .submit-btn:active {
-            transform: translateY(0);
-        }
-
-        /* Agreement Section */
-        .agreement-section {
-            background: var(--ice);
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 25px;
-        }
-
-        .agreement-section .checkbox-item {
-            background: white;
-        }
-
-        /* Footer */
         .footer {
             text-align: center;
             padding: 40px 20px;
@@ -621,73 +344,7 @@
             text-decoration: underline;
         }
 
-        /* Loading Overlay */
-        .loading-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(255,255,255,0.9);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-        }
-
-        .loading-overlay.active {
-            display: flex;
-        }
-
-        .loading-spinner {
-            width: 50px;
-            height: 50px;
-            border: 4px solid var(--frost);
-            border-top-color: var(--primary);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        .loading-text {
-            margin-top: 20px;
-            color: var(--primary);
-            font-weight: 500;
-        }
-
-        /* Success Message */
-        .success-message {
-            display: none;
-            text-align: center;
-            padding: 60px 40px;
-        }
-
-        .success-message.active {
-            display: block;
-        }
-
-        .success-icon {
-            font-size: 4rem;
-            margin-bottom: 20px;
-        }
-
-        .success-message h2 {
-            font-family: 'Gowun Batang', serif;
-            color: var(--primary);
-            font-size: 1.8rem;
-            margin-bottom: 15px;
-        }
-
-        .success-message p {
-            color: var(--text-muted);
-            font-size: 1rem;
-        }
-
-        /* 신입생 설문지 안내 카드 - 폼 아래로 이동 */
+        /* 신입생 안내 */
         .new-student-card {
             background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
             border-radius: 20px;
@@ -781,18 +438,6 @@
                 padding: 25px;
             }
 
-            .toggle-group {
-                flex-direction: column;
-            }
-
-            .radio-group {
-                flex-direction: column;
-            }
-
-            .radio-item {
-                min-width: 100%;
-            }
-
             .survey-btn {
                 width: 100%;
                 justify-content: center;
@@ -819,17 +464,11 @@
         </script>
     </div>
 
-    <!-- Loading Overlay -->
-    <div class="loading-overlay" id="loadingOverlay">
-        <div class="loading-spinner"></div>
-        <p class="loading-text">신청서를 제출하고 있습니다...</p>
-    </div>
-
     <!-- Header -->
     <header class="header">
         <div class="header-content">
             <h1 class="logo">김엄마 윈터스쿨</h1>
-            <p class="subtitle">2차 등록 신청서</p>
+            <p class="subtitle">2027 겨울방학 안내</p>
             <span class="period-badge">📅 2027년 1월 1일 ~ 2월 28일</span>
         </div>
     </header>
@@ -841,8 +480,7 @@
             <ul class="info-list">
                 <li>대기신청서는 <strong>희망 등원일 약 한 달 전부터</strong> 작성할 수 있습니다.</li>
                 <li>입실은 접수 순서가 아니라 <strong>신청서에 적은 희망 등원일 기준</strong>으로 순차 안내드립니다.</li>
-                <li>1차 신청서를 작성한 학생들은 2차등록 신청서를 작성하지 않습니다.</li>
-                <li>1윈터스쿨 기간은 <strong>일시납</strong>으로 진행합니다.</li>
+                <li>윈터스쿨 기간은 <strong>일시납</strong>으로 진행합니다.</li>
                 <li>윈터기간 학사일정으로 학교등원을 할 경우 기간유예나 할인은 없습니다.</li>
                 <li>환불규칙은 <strong>학원법 제 18조 3항</strong> 적용</li>
                 <li>12월 이용료는 <strong>일할결제</strong>합니다.</li>
@@ -863,7 +501,7 @@
             <div class="benefit-item">
                 <span class="benefit-number">3</span>
                 <p class="benefit-text">멘토링서비스 추가신청 (유료 - <span class="highlight">50% 할인</span>)<br>
-                <small style="color: var(--text-muted);">총 4회 학습분량을 1:1 대면검사 실시합니다. 인강추천 및 학습계획을 도와줍니다.</small></p>
+                <small style="color: var(--text-muted);">정가 150,000원 → 75,000원. 총 4회 학습분량을 1:1 대면검사 실시합니다. 인강추천 및 학습계획을 도와줍니다.</small></p>
             </div>
             <div class="benefit-item">
                 <span class="benefit-number">4</span>
@@ -871,183 +509,32 @@
             </div>
         </section>
 
-        <!-- Form Card -->
-        <section class="form-card">
-            <h2 class="form-title">신청서 작성</h2>
-            
-            <form id="registrationForm">
-                <!-- Agreement Section -->
-                <div class="agreement-section">
-                    <label class="checkbox-item">
-                        <input type="checkbox" name="agreement" required>
-                        <span class="checkbox-custom"></span>
-                        <span class="checkbox-label-content">
-                            <span class="checkbox-label-main">윈터스쿨 관련 안내글을 읽고 이해했습니다.</span>
-                            <span class="checkbox-label-sub">위의 안내사항을 모두 확인하셨다면 체크해주세요.</span>
-                        </span>
-                    </label>
-                </div>
+        <!-- 방학 이용료 -->
+        <section class="info-card">
+            <h2>방학 이용료</h2>
+            <ul class="fee-list">
+                <li><span>자유석 2개월<small>사물함 포함</small></span><b>1,100,000원</b></li>
+                <li><span>오픈형 지정석 2개월</span><b>1,260,000원</b></li>
+                <li><span>칸막이 지정석 2개월</span><b>1,380,000원</b></li>
+            </ul>
+        </section>
 
-                <div class="section-divider"><span>기본 정보</span></div>
-
-                <!-- Student Name -->
-                <div class="form-group">
-                    <label class="form-label">
-                        학생이름<span class="required">*</span>
-                    </label>
-                    <input type="text" class="form-input" name="studentName" placeholder="학생 이름을 입력해주세요" required>
-                </div>
-
-                <!-- School -->
-                <div class="form-group">
-                    <label class="form-label">
-                        학교<span class="required">*</span>
-                    </label>
-                    <input type="text" class="form-input" name="school" placeholder="재학 중인 학교명을 입력해주세요" required>
-                </div>
-
-                <!-- Grade -->
-                <div class="form-group">
-                    <label class="form-label">학년</label>
-                    <div class="radio-group">
-                        <div class="radio-item">
-                            <input type="radio" id="grade2" name="grade" value="예비고2">
-                            <label class="radio-label" for="grade2">예비고2</label>
-                        </div>
-                        <div class="radio-item">
-                            <input type="radio" id="grade3" name="grade" value="예비고3">
-                            <label class="radio-label" for="grade3">예비고3</label>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Parent Contact -->
-                <div class="form-group">
-                    <label class="form-label">
-                        학부모 연락처<span class="required">*</span>
-                    </label>
-                    <input type="tel" class="form-input" name="parentContact" placeholder="010-0000-0000" required>
-                </div>
-
-                <div class="section-divider"><span>서비스 선택</span></div>
-
-                <!-- Free Mentor Service -->
-                <div class="form-group">
-                    <label class="form-label">1회 무료멘토 서비스를 신청하시겠습니까?</label>
-                    <div class="toggle-group">
-                        <div class="toggle-item">
-                            <input type="radio" id="freeMentorYes" name="freeMentor" value="네">
-                            <label class="toggle-label yes" for="freeMentorYes">✓ 네</label>
-                        </div>
-                        <div class="toggle-item">
-                            <input type="radio" id="freeMentorNo" name="freeMentor" value="아니오">
-                            <label class="toggle-label no" for="freeMentorNo">✗ 아니오</label>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Paid Mentor Service -->
-                <div class="form-group">
-                    <label class="form-label">
-                        4회 정시멘토링 서비스를 신청하시겠습니까?<span class="required">*</span>
-                    </label>
-                    <div class="toggle-group">
-                        <div class="toggle-item">
-                            <input type="radio" id="paidMentorYes" name="paidMentor" value="네" required>
-                            <label class="toggle-label yes" for="paidMentorYes">
-                                ✓ 네
-                                <span class="discount-tag">50% 할인</span>
-                            </label>
-                        </div>
-                        <div class="toggle-item">
-                            <input type="radio" id="paidMentorNo" name="paidMentor" value="아니오">
-                            <label class="toggle-label no" for="paidMentorNo">✗ 아니오</label>
-                        </div>
-                    </div>
-                    <div class="note-box">
-                        기간 후 신청자는 할인적용을 받을 수 없습니다. (150,000원 → <strong>75,000원</strong>)
-                    </div>
-                </div>
-
-                <!-- English Vocabulary Test -->
-                <div class="form-group">
-                    <label class="form-label">
-                        영어단어시험을 응시하시겠습니까?<span class="required">*</span>
-                    </label>
-                    <div class="toggle-group">
-                        <div class="toggle-item">
-                            <input type="radio" id="vocabTestYes" name="vocabTest" value="네" required>
-                            <label class="toggle-label yes" for="vocabTestYes">✓ 네</label>
-                        </div>
-                        <div class="toggle-item">
-                            <input type="radio" id="vocabTestNo" name="vocabTest" value="아니오">
-                            <label class="toggle-label no" for="vocabTestNo">✗ 아니오</label>
-                        </div>
-                    </div>
-                    <div class="note-box">
-                        학생과 충분한 대화가 필요합니다. 신청 후 미응시 할 경우 벌점이 부여됩니다.
-                    </div>
-                </div>
-
-                <div class="section-divider"><span>이용권 선택</span></div>
-
-                <!-- Fee Selection -->
-                <div class="form-group">
-                    <label class="form-label">
-                        방학이용료<span class="required">*</span>
-                    </label>
-                    <div class="checkbox-group">
-                        <label class="checkbox-item">
-                            <input type="radio" name="feeType" value="자유석 2개월 1,100,000원(사물함포함)" required>
-                            <span class="checkbox-custom"></span>
-                            <span class="checkbox-label-content">
-                                <span class="checkbox-label-main">
-                                    자유석 2개월
-                                    <span class="price-tag">1,100,000원</span>
-                                </span>
-                                <span class="checkbox-label-sub">사물함 포함</span>
-                            </span>
-                        </label>
-                        <label class="checkbox-item">
-                            <input type="radio" name="feeType" value="오픈형 지정석 2개월 1,260,000원">
-                            <span class="checkbox-custom"></span>
-                            <span class="checkbox-label-content">
-                                <span class="checkbox-label-main">
-                                    오픈형 지정석 2개월
-                                    <span class="price-tag">1,260,000원</span>
-                                </span>
-                            </span>
-                        </label>
-                        <label class="checkbox-item">
-                            <input type="radio" name="feeType" value="칸막이 지정석 2개월 1,380,000원">
-                            <span class="checkbox-custom"></span>
-                            <span class="checkbox-label-content">
-                                <span class="checkbox-label-main">
-                                    칸막이 지정석 2개월
-                                    <span class="price-tag">1,380,000원</span>
-                                </span>
-                            </span>
-                        </label>
-                    </div>
-                </div>
-
-                <button type="submit" class="submit-btn">
-                    ❄️ 신청서 제출하기
-                </button>
-            </form>
-
-            <!-- Success Message -->
-            <div class="success-message" id="successMessage">
-                <div class="success-icon">🎉</div>
-                <h2>신청이 완료되었습니다!</h2>
-                <p>김엄마 윈터스쿨 2차 등록 신청서가 성공적으로 제출되었습니다.<br>곧 연락드리겠습니다. 감사합니다!</p>
+        <!-- 대기 신청 바로가기 (첫 화면 대기 신청서로 연결) -->
+        <section class="form-card" id="apply">
+            <h2 class="form-title">대기 신청하기</h2>
+            <p class="apply-lead">새 학년에 맞는 관을 누르시면 대기 신청서가 열립니다.</p>
+            <div class="apply-links">
+                <a href="/#apply-suneung"><span><b>고3 수능관</b>예비고3 (현 고2)</span><i>신청하기 →</i></a>
+                <a href="/#apply-naesin"><span><b>고등 내신관</b>고등학생 내신 대비</span><i>신청하기 →</i></a>
+                <a href="/#apply-prehs"><span><b>예비고1관</b>현 중3</span><i>신청하기 →</i></a>
             </div>
+            <p class="apply-tel">남은 자리 문의 <a href="tel:010-4602-1953">010-4602-1953</a></p>
 
-            <!-- 신입생 전자기기 설문지 안내 카드 - 제출 버튼 아래로 이동 -->
+            <!-- 신입생 전자기기 설문지 안내 카드 -->
             <section class="new-student-card">
                 <h2>신입생 학부모님 안내</h2>
                 <p>
-                    위 신청서를 먼저 제출하시고, <span class="highlight-text">신입생</span>이시면 아래 버튼을 눌러 추가적인 <span class="highlight-text">전자기기 관련 설문지</span>를 작성해주시기 바랍니다.
+                    대기 신청서를 먼저 제출하시고, <span class="highlight-text">신입생</span>이시면 아래 버튼을 눌러 추가적인 <span class="highlight-text">전자기기 관련 설문지</span>를 작성해주시기 바랍니다.
                 </p>
                 <a href="https://docs.google.com/forms/d/137GIpipl3yFmMxahIehN-GOWjIUpi3dXl-gqGv13LMA/viewform" target="_blank" class="survey-btn">
                     📱 전자기기 설문지 작성하기
@@ -1072,77 +559,6 @@
 <p class="mc-tags" style="max-width:880px;margin:0 auto 14px;font-size:13px;line-height:1.8;opacity:.62;color:inherit;text-align:center">#송도맥도날드 #송도맥도날드건물 #송도맥도날드학원 #송도독서실 #송도관리형독서실 #김엄마독서실 #송도독학재수학원 #김엄마독재학원 #수리딩어학원</p>
 </footer>
 
-    <script>
-        // ============================================
-        // Google 스프레드시트 연결 설정
-        // ============================================
-        // 아래 URL을 Google Apps Script 웹앱 URL로 교체하세요
-        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzwhwbz4uoDJMkFXJr-Td5byh-0_agsI1KQLFUXETYGIZbmkIs5aKqDO_xUJSFLPUOH/exec';
-        
-        // ============================================
-        // Form Submission Handler
-        // ============================================
-        document.getElementById('registrationForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            
-            const form = e.target;
-            const formData = new FormData(form);
-            const data = {};
-            
-            // Collect form data
-            data.timestamp = new Date().toLocaleString('ko-KR');
-            data.agreement = formData.get('agreement') ? '동의함' : '동의안함';
-            data.studentName = formData.get('studentName');
-            data.school = formData.get('school');
-            data.grade = formData.get('grade') || '';
-            data.parentContact = formData.get('parentContact');
-            data.freeMentor = formData.get('freeMentor') || '';
-            data.paidMentor = formData.get('paidMentor');
-            data.vocabTest = formData.get('vocabTest');
-            data.feeType = formData.get('feeType');
-            
-            // Show loading
-            document.getElementById('loadingOverlay').classList.add('active');
-            
-            try {
-                // Send to Google Sheets
-                if (GOOGLE_SCRIPT_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
-                    const response = await fetch(GOOGLE_SCRIPT_URL, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: {
-                            'Content-Type': 'application/json',
-                        },
-                        body: JSON.stringify(data)
-                    });
-                }
-                
-                // Hide loading, show success
-                document.getElementById('loadingOverlay').classList.remove('active');
-                form.style.display = 'none';
-                document.getElementById('successMessage').classList.add('active');
-                
-                // Scroll to success message
-                document.querySelector('.form-card').scrollIntoView({ behavior: 'smooth' });
-                
-            } catch (error) {
-                document.getElementById('loadingOverlay').classList.remove('active');
-                alert('제출 중 오류가 발생했습니다. 다시 시도해주세요.');
-                console.error('Error:', error);
-            }
-        });
-
-        // Phone number formatting
-        document.querySelector('input[name="parentContact"]').addEventListener('input', function(e) {
-            let value = e.target.value.replace(/\D/g, '');
-            if (value.length > 3 && value.length <= 7) {
-                value = value.slice(0, 3) + '-' + value.slice(3);
-            } else if (value.length > 7) {
-                value = value.slice(0, 3) + '-' + value.slice(3, 7) + '-' + value.slice(7, 11);
-            }
-            e.target.value = value;
-        });
-    </script>
 <script src="/assets/track.js?v=20261027" defer></script>
 </body>
 </html>

@@ -1673,6 +1673,30 @@
             color: #ef4444;
         }
 
+        /* 매일 영어 2문제 + 주간 영단어시험 (12/17) */
+        .deng { max-width: 1200px; margin: 40px auto 0; border-radius: 24px; background: var(--primary); color: var(--white); padding: 48px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; scroll-margin-top: 100px; }
+        .deng h3 { font-size: 34px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; word-break: keep-all; }
+        .deng h3 em { font-style: normal; color: var(--accent-light); }
+        .deng-lead { margin-top: 16px; font-size: 17px; line-height: 1.75; color: rgba(255,255,255,0.86); word-break: keep-all; }
+        .deng-facts { display: flex; gap: 32px; margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.2); }
+        .deng-facts b { display: block; font-size: 22px; font-weight: 800; color: var(--accent-light); }
+        .deng-facts span { font-size: 14px; color: rgba(255,255,255,0.8); word-break: keep-all; }
+        .deng-list { list-style: none; background: var(--white); color: var(--text-dark); border-radius: 18px; padding: 10px 28px; }
+        .deng-list li { padding: 18px 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 92px 1fr; gap: 16px; align-items: baseline; }
+        .deng-list li:last-child { border-bottom: 0; }
+        .deng-list b { font-size: 16px; font-weight: 800; color: var(--primary); }
+        .deng-list span { font-size: 15px; line-height: 1.6; color: var(--text-muted); word-break: keep-all; }
+        @media (max-width: 900px) {
+            .deng { grid-template-columns: 1fr; gap: 28px; padding: 32px 22px; margin-top: 28px; }
+            .deng h3 { font-size: 26px; }
+            .deng-lead { font-size: 16px; }
+            .deng-facts { gap: 20px; }
+            .deng-facts > div { flex: 1; }
+            .deng-facts b { font-size: 19px; }
+            .deng-list { padding: 6px 20px; }
+            .deng-list li { grid-template-columns: 78px 1fr; gap: 12px; padding: 16px 0; }
+        }
+
         /* ==================== PENALTY ==================== */
         .penalty {
             background: var(--bg-soft);
@@ -3419,6 +3443,23 @@
                     </ul>
                 </div>
             </div>
+        </div>
+        <div class="deng" id="daily-english">
+            <div>
+                <h3>수능 영어,<br><em>매일 2문제</em>로 밀리지 않게</h3>
+                <p class="deng-lead">영어는 수학·국어·탐구에 밀려 자꾸 내일로 미뤄집니다. 김엄마는 하루 두 문제를 매일 챙겨, 겨울방학부터 수능 전날까지 영어 감각을 이어 갑니다.</p>
+                <div class="deng-facts">
+                    <div><b>하루 2문제</b><span>수능 유형 영어 독해</span></div>
+                    <div><b>한 달 60문제</b><span>수능 독해 약 2회 분량</span></div>
+                </div>
+            </div>
+            <ul class="deng-list">
+                <li><b>쉬운 문제</b><span>1문제로 가볍게 시작합니다</span></li>
+                <li><b>어려운 문제</b><span>1문제로 실력을 끌어올립니다</span></li>
+                <li><b>해설지</b><span>정답과 오답의 근거까지 확인합니다</span></li>
+                <li><b>오늘의 단어</b><span>그날 지문에 나온 단어를 정리해 외웁니다</span></li>
+                <li><b>영단어시험</b><span>매주 시험으로 외운 단어를 점검합니다</span></li>
+            </ul>
         </div>
     </section>
 

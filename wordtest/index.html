@@ -1493,6 +1493,7 @@
             <option value="suneung-yeongye-1800|수능연계 1800">수능연계 1800 (DAY 1~60)</option>
             <option value="teukgeup-ebs-voca-2021|특급 수능EBS 기출VOCA">특급 수능EBS 기출VOCA (DAY 1~50)</option>
             <option value="neungyul-suneung-2200|능률보카 수능완성 2200">능률보카 수능완성 2200 (DAY 1~44)</option>
+            <option value="neungyul-suneung-pilsu|능률VOCA 수능 필수">능률VOCA 수능 필수 (2026 개정 · DAY 1~60)</option>
           </optgroup>
           <optgroup label="── 능률보카 시리즈 ──">
             <option value="neungyul-ipmun|능률보카 입문">능률보카 입문 (DAY 1~50)</option>
@@ -1797,6 +1798,7 @@
           <option value="suneung-yeongye-1800">수능연계 1800</option>
           <option value="teukgeup-ebs-voca-2021">특급 수능EBS 기출VOCA</option>
           <option value="neungyul-suneung-2200">능률보카 수능완성 2200</option>
+          <option value="neungyul-suneung-pilsu">능률VOCA 수능 필수 (2026 개정)</option>
         </optgroup>
         <optgroup label="── 능률보카 시리즈 ──">
           <option value="neungyul-ipmun">능률보카 입문</option>
@@ -2137,7 +2139,8 @@ _allWords: [],
         'neungyul-gohyo-pilsu-2000': 70,
         // ── 구글시트 신규 ──
         'teukgeup-ebs-voca-2021':    50,
-        'neungyul-suneung-2200':     44
+        'neungyul-suneung-2200':     44,
+        'neungyul-suneung-pilsu':    60
       };
     // 선택된 단어장에 맞춰 DAY 드롭다운을 다시 채우는 함수 (전역)
     window.refillDayOptions = function() {
@@ -2674,6 +2677,7 @@ _allWords: [],
       // 구글시트 신규
       'teukgeup-ebs-voca-2021': '특급 수능EBS 기출VOCA',
       'neungyul-suneung-2200': '능률보카 수능완성 2200',
+      'neungyul-suneung-pilsu': '능률VOCA 수능 필수',
       // 호환성 유지 (이전 코드)
       'neungyul-gohyo-pilsu': '능률보카 고교필수',
       'teukgeup-ebs-voca': '특급 수능EBS 기출VOCA',
@@ -3300,7 +3304,8 @@ _allWords: [],
     'neungyul-gohyo-pilsu-2000': 70,
     // ── 구글시트 신규 ──
     'teukgeup-ebs-voca-2021':    50,
-    'neungyul-suneung-2200':     44
+    'neungyul-suneung-2200':     44,
+        'neungyul-suneung-pilsu':    60
   };
   // 신청 폼 화면 진입
   async function goApply() {

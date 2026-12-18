@@ -1494,6 +1494,7 @@
             <option value="teukgeup-ebs-voca-2021|특급 수능EBS 기출VOCA">특급 수능EBS 기출VOCA (DAY 1~50)</option>
             <option value="neungyul-suneung-2200|능률보카 수능완성 2200">능률보카 수능완성 2200 (DAY 1~44)</option>
             <option value="neungyul-suneung-pilsu|능률VOCA 수능 필수">능률VOCA 수능 필수 (2026 개정 · DAY 1~60)</option>
+            <option value="eohwi-suneung-2026|어휘끝 수능 2026">어휘끝 수능 (2026 개정 · DAY 1~45)</option>
           </optgroup>
           <optgroup label="── 능률보카 시리즈 ──">
             <option value="neungyul-ipmun|능률보카 입문">능률보카 입문 (DAY 1~50)</option>
@@ -1501,6 +1502,12 @@
             <option value="neungyul-silryuk|능률보카 실력">능률보카 실력 (DAY 1~60)</option>
             <option value="neungyul-eowon|능률보카 어원">능률보카 어원 (DAY 1~67)</option>
             <option value="neungyul-gohyo-pilsu-2000|능률보카 고교필수 2000">능률보카 고교필수 2000 (DAY 1~70)</option>
+            <option value="neungyul-eowon-2021|능률VOCA 어원편 2021">능률VOCA 어원편 (2021 개정 · DAY 1~60)</option>
+            <option value="neungyul-eowon-2025|능률VOCA 어원편 고등 2025">능률VOCA 어원편 고등 (2025 개정 · DAY 1~60)</option>
+            <option value="junior-neungyul-gibon-2023|주니어 능률VOCA 기본 2023">주니어 능률VOCA 기본 (2023 · DAY 1~60)</option>
+            <option value="neungyul-jungdeung-gibon-2025|능률VOCA 중등 기본 2025">능률VOCA 중등 기본 (2025 개정 · DAY 1~50)</option>
+            <option value="neungyul-jungdeung-pilsu-2025|능률VOCA 중등 필수 2025">능률VOCA 중등 필수 (2025 개정 · DAY 1~50)</option>
+            <option value="neungyul-jungdeung-gonando-2025|능률VOCA 중등 고난도 2025">능률VOCA 중등 고난도 (2025 개정 · DAY 1~40)</option>
           </optgroup>
           <optgroup label="── 학년별 ──">
             <option value="godeung-basic|고등 베이직">고등 베이직 (DAY 1~30)</option>
@@ -1799,6 +1806,7 @@
           <option value="teukgeup-ebs-voca-2021">특급 수능EBS 기출VOCA</option>
           <option value="neungyul-suneung-2200">능률보카 수능완성 2200</option>
           <option value="neungyul-suneung-pilsu">능률VOCA 수능 필수 (2026 개정)</option>
+          <option value="eohwi-suneung-2026">어휘끝 수능 (2026 개정)</option>
         </optgroup>
         <optgroup label="── 능률보카 시리즈 ──">
           <option value="neungyul-ipmun">능률보카 입문</option>
@@ -1806,6 +1814,12 @@
           <option value="neungyul-silryuk">능률보카 실력</option>
           <option value="neungyul-eowon">능률보카 어원</option>
           <option value="neungyul-gohyo-pilsu-2000">능률보카 고교필수 2000</option>
+          <option value="neungyul-eowon-2021">능률VOCA 어원편 (2021 개정)</option>
+          <option value="neungyul-eowon-2025">능률VOCA 어원편 고등 (2025 개정)</option>
+          <option value="junior-neungyul-gibon-2023">주니어 능률VOCA 기본 (2023)</option>
+          <option value="neungyul-jungdeung-gibon-2025">능률VOCA 중등 기본 (2025 개정)</option>
+          <option value="neungyul-jungdeung-pilsu-2025">능률VOCA 중등 필수 (2025 개정)</option>
+          <option value="neungyul-jungdeung-gonando-2025">능률VOCA 중등 고난도 (2025 개정)</option>
         </optgroup>
         <optgroup label="── 학년별 ──">
           <option value="godeung-basic">고등 베이직</option>
@@ -2140,7 +2154,14 @@ _allWords: [],
         // ── 구글시트 신규 ──
         'teukgeup-ebs-voca-2021':    50,
         'neungyul-suneung-2200':     44,
-        'neungyul-suneung-pilsu':    60
+        'neungyul-suneung-pilsu':    60,
+        'neungyul-eowon-2021': 60,
+        'neungyul-eowon-2025': 60,
+        'eohwi-suneung-2026': 45,
+        'neungyul-jungdeung-gibon-2025': 50,
+        'neungyul-jungdeung-pilsu-2025': 50,
+        'neungyul-jungdeung-gonando-2025': 40,
+        'junior-neungyul-gibon-2023': 60
       };
     // 선택된 단어장에 맞춰 DAY 드롭다운을 다시 채우는 함수 (전역)
     window.refillDayOptions = function() {
@@ -2678,6 +2699,13 @@ _allWords: [],
       'teukgeup-ebs-voca-2021': '특급 수능EBS 기출VOCA',
       'neungyul-suneung-2200': '능률보카 수능완성 2200',
       'neungyul-suneung-pilsu': '능률VOCA 수능 필수',
+      'neungyul-eowon-2021': '능률VOCA 어원편 2021',
+      'neungyul-eowon-2025': '능률VOCA 어원편 고등 2025',
+      'eohwi-suneung-2026': '어휘끝 수능 2026',
+      'neungyul-jungdeung-gibon-2025': '능률VOCA 중등 기본 2025',
+      'neungyul-jungdeung-pilsu-2025': '능률VOCA 중등 필수 2025',
+      'neungyul-jungdeung-gonando-2025': '능률VOCA 중등 고난도 2025',
+      'junior-neungyul-gibon-2023': '주니어 능률VOCA 기본 2023',
       // 호환성 유지 (이전 코드)
       'neungyul-gohyo-pilsu': '능률보카 고교필수',
       'teukgeup-ebs-voca': '특급 수능EBS 기출VOCA',
@@ -3305,7 +3333,14 @@ _allWords: [],
     // ── 구글시트 신규 ──
     'teukgeup-ebs-voca-2021':    50,
     'neungyul-suneung-2200':     44,
-        'neungyul-suneung-pilsu':    60
+        'neungyul-suneung-pilsu':    60,
+        'neungyul-eowon-2021': 60,
+        'neungyul-eowon-2025': 60,
+        'eohwi-suneung-2026': 45,
+        'neungyul-jungdeung-gibon-2025': 50,
+        'neungyul-jungdeung-pilsu-2025': 50,
+        'neungyul-jungdeung-gonando-2025': 40,
+        'junior-neungyul-gibon-2023': 60
   };
   // 신청 폼 화면 진입
   async function goApply() {

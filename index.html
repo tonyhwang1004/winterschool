@@ -3092,6 +3092,58 @@
         <div class="hero-scroll">Scroll</div>
     </section>
 
+<!-- ==================== 김엄마는 지금 (2026-12-21) ====================
+     8층 독서실을 그림으로 보여 주는 칸. 학생 사진을 쓰지 않고, 실제 출입 기록과도 연결하지 않았습니다.
+     한국 시각에 따라 장면·창밖·불빛이 바뀝니다. 그리는 코드는 /assets/kimmom-now.js
+     빼려면 이 주석부터 "김엄마는 지금 끝"까지 지우면 됩니다. -->
+<section class="section" id="kimmom-now" aria-labelledby="kn-title">
+<style>
+#kimmom-now{background:#f3f0e9;padding-top:64px;padding-bottom:56px}
+#kimmom-now .kn-wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+#kimmom-now .section-header{margin-bottom:28px}
+#kimmom-now .section-title{margin-bottom:0}
+#kimmom-now .kn-stage{position:relative;border-radius:8px;overflow:hidden;background:#1c2440;box-shadow:0 30px 60px -34px rgba(16,20,40,.75),0 0 0 1px rgba(28,36,64,.18)}
+#kimmom-now .kn-svg{display:block;width:100%;height:auto;aspect-ratio:1280/760}
+#kimmom-now .kn-cap{position:absolute;left:3%;top:4%;max-width:78%;pointer-events:none;background:rgba(18,22,42,.58);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:4px;padding:10px 16px 11px}
+#kimmom-now .kn-eye{font-size:12px;font-weight:600;letter-spacing:.12em;color:#e6cf9c}
+#kimmom-now .kn-big{font-weight:700;font-size:clamp(16px,3vw,28px);line-height:1.3;margin-top:2px}
+#kimmom-now .kn-sub{font-size:clamp(11px,1.6vw,13px);opacity:.86;font-variant-numeric:tabular-nums}
+#kimmom-now .kn-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+#kimmom-now .kn-tabs button{font:inherit;font-size:14px;color:#1c2440;background:#fff;border:1px solid #dcd6c8;border-radius:999px;padding:7px 15px;cursor:pointer}
+#kimmom-now .kn-tabs button:hover{border-color:#8f6b2e}
+#kimmom-now .kn-tabs button:focus-visible{outline:3px solid #8f6b2e;outline-offset:2px}
+#kimmom-now .kn-tabs button[aria-pressed="true"]{background:#1c2440;color:#fff;border-color:#1c2440}
+#kimmom-now .kn-foot{text-align:center;font-size:13px;color:#6b7080;margin:12px 0 0}
+#kimmom-now .kn-nod{transform-box:fill-box;transform-origin:50% 100%;animation:knNod 7s ease-in-out infinite}
+#kimmom-now.kn-off .kn-nod{animation-play-state:paused}
+@keyframes knNod{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(2deg)}}
+@media (prefers-reduced-motion: reduce){#kimmom-now .kn-nod{animation:none}}
+@media (max-width:600px){#kimmom-now{padding-top:44px;padding-bottom:40px}#kimmom-now .kn-cap{padding:7px 11px 8px}#kimmom-now .kn-eye{font-size:10px}}
+</style>
+  <div class="kn-wrap">
+    <div class="section-header">
+      <span class="section-label">Now</span>
+      <h2 class="section-title" id="kn-title">김엄마는 지금</h2>
+    </div>
+    <div class="kn-stage">
+      <svg class="kn-svg" viewBox="0 0 1280 760" role="img" aria-label="김엄마관리형독서실 8층을 그린 그림. 학생들이 뒷모습으로 앉아 공부하고 있습니다."></svg>
+      <div class="kn-cap">
+        <div class="kn-eye">8층 김엄마관리형독서실</div>
+        <div class="kn-big">오늘도 불이 켜져 있습니다</div>
+        <div class="kn-sub"></div>
+      </div>
+    </div>
+    <div class="kn-tabs" role="group" aria-label="장면 고르기">
+      <button type="button" data-kn="cubicle" aria-pressed="false">칸막이 자습실</button>
+      <button type="button" data-kn="open" aria-pressed="false">오픈 책상 자습실</button>
+      <button type="button" data-kn="lounge" aria-pressed="false">라운지 창가</button>
+    </div>
+    <p class="kn-foot">시간에 따라 장면과 창밖이 바뀝니다. 사진이 아닌 그림이며, 그림 속 자리는 실제 학생 자리와 다릅니다.</p>
+  </div>
+  <script src="/assets/kimmom-now.js?v=20261221" defer></script>
+</section>
+<!-- ==================== 김엄마는 지금 끝 ==================== -->
+
   <!-- ==================== 8층 김엄마관리형독서실 브랜드 섹션 ==================== -->
     
 <!-- ───── 사업 고르기 탭 (2026-10-27) ─────

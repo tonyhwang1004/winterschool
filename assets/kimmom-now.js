@@ -305,6 +305,7 @@
     else if(h<12) line='아침 공부가 한창입니다';
     else if(h<13) line='점심시간, 잠깐 쉬어 갑니다';
     else if(h<18) line='오후 공부가 한창입니다';
+    else if(h<19) line='저녁시간, 잠깐 쉬어 갑니다';
     else line='저녁 공부가 한창입니다';
     const ap=h<12?'오전':'오후', h12=(h%12)||12;
     return {d:d,h:h,open:open,mode:mode,bucket:b,line:line,

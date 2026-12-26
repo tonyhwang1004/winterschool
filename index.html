@@ -6540,6 +6540,45 @@ Object.keys(FORM_CONFIG).forEach(function(id){
 })();
 </script>
 <!-- ===== 팝업 끝 ===== -->
+<!-- 2026-12-26 무료 진단평가 포스터 팝업 (누르면 구글 폼, 12/31 18시 자동 종료) -->
+<style>
+#dg-wrap{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(15,23,41,.66);font-family:'IBM Plex Sans KR','Pretendard',sans-serif}
+#dg-wrap *{box-sizing:border-box;margin:0;padding:0}
+#dg-wrap .dg{width:min(440px,100%);max-height:96vh;display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+#dg-wrap .dg-img{flex:1;min-height:0;overflow-y:auto;display:block;background:#eef1f8}
+#dg-wrap .dg-img img{display:block;width:100%;height:auto}
+#dg-wrap .dg-go{display:block;margin:12px 14px 4px;padding:15px 12px;border-radius:14px;background:#D21F26;color:#fff;font-size:18px;font-weight:800;text-align:center;text-decoration:none;letter-spacing:-.02em}
+#dg-wrap .dg-go:hover{background:#B3161C}
+#dg-wrap .dg-bar{display:flex;justify-content:space-between;align-items:center;padding:8px 16px 12px;font-size:13.5px;color:#4b5563}
+#dg-wrap .dg-bar label{display:flex;align-items:center;gap:6px;cursor:pointer;padding:6px 0}
+#dg-wrap .dg-bar button{border:0;background:none;font:inherit;font-weight:700;color:#0F1729;cursor:pointer;padding:8px 4px 8px 14px}
+</style>
+<div id="dg-wrap" role="dialog" aria-label="국·수·영 무료 진단평가 신청">
+  <div class="dg">
+    <a class="dg-img" href="https://forms.gle/39K28ftCLr7FS15v5" target="_blank" rel="noopener"><img src="images/diag-popup.webp?v=1226" width="1600" height="2000" alt="대치독한수능학원 국·수·영 무료 진단평가 — 예비고3·N수 대상, 2026.12.27(일)~12.31(목), 신청은 이 그림을 누르세요. 문의 010-6463-5830"></a>
+    <a class="dg-go" href="https://forms.gle/39K28ftCLr7FS15v5" target="_blank" rel="noopener">무료 진단평가 신청하기 →</a>
+    <div class="dg-bar"><label><input type="checkbox" id="dg-today"> 오늘 하루 보지 않기</label><button type="button" id="dg-x">닫기 ✕</button></div>
+  </div>
+</div>
+<script>
+(function(){
+  var END=new Date('2026-12-31T18:00:00+09:00'), K='dgHide';
+  if(new Date()>END) return;
+  var d=new Date(), today=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(), hide=null;
+  try{hide=localStorage.getItem(K);}catch(e){}
+  if(hide===today) return;
+  var w=document.getElementById('dg-wrap');
+  function close(){ if(document.getElementById('dg-today').checked){ try{localStorage.setItem(K,today);}catch(e){} } w.style.display='none'; }
+  document.getElementById('dg-x').onclick=close;
+  w.addEventListener('click',function(e){ if(e.target===w) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && w.style.display==='flex'){ e.stopImmediatePropagation(); close(); } },true);
+  w.style.display='flex';
+})();
+</script>
+<!-- 2026-12-26 무료 진단평가 신청 버튼 (팝업을 닫았거나 안 뜬 분도 누를 수 있게, 12/31 18시 자동 종료) -->
+<style>#dg-pill{position:fixed;right:12px;bottom:20px;z-index:998;display:none;padding:13px 18px;border-radius:999px;background:#D21F26;color:#fff;font:800 15px/1.2 'Pretendard','Noto Sans KR',sans-serif;letter-spacing:-.02em;text-decoration:none;box-shadow:0 8px 24px rgba(210,31,38,.35)}#dg-pill:hover{background:#B3161C}#dg-pill small{display:block;font-size:11px;font-weight:600;opacity:.9;margin-bottom:2px}</style>
+<a id="dg-pill" href="https://forms.gle/39K28ftCLr7FS15v5" target="_blank" rel="noopener"><small>대치독한수능학원 · 12/27~31</small>무료 진단평가 신청 →</a>
+<script>(function(){if(new Date()<=new Date('2026-12-31T18:00:00+09:00'))document.getElementById('dg-pill').style.display='block';})();</script>
 </body>
    
 </html>

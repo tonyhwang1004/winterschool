@@ -6545,7 +6545,27 @@ Object.keys(FORM_CONFIG).forEach(function(id){
 #dg-wrap{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(15,23,41,.66);font-family:'IBM Plex Sans KR','Pretendard',sans-serif}
 #dg-wrap *{box-sizing:border-box;margin:0;padding:0}
 #dg-wrap .dg{width:min(440px,100%);max-height:96vh;display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.4)}
-#dg-wrap .dg-img{flex:1;min-height:0;overflow-y:auto;display:block;background:#eef1f8}
+#dg-wrap .dg-scroll{flex:1;min-height:0;overflow-y:auto;background:#eef1f8}
+#dg-wrap .dg-img{display:block}
+#dg-wrap .dg-km{background:#16245C;color:#fff;padding:18px 18px 16px;letter-spacing:-.02em}
+#dg-wrap .dg-km-tag{display:inline-block;padding:4px 10px;border-radius:999px;background:#FFD84D;color:#16245C;font-size:12.5px;font-weight:800}
+#dg-wrap .dg-km h3{margin-top:9px;font-size:21px;font-weight:800;line-height:1.3}
+#dg-wrap .dg-km h3 b{color:#FFD84D}
+#dg-wrap .dg-km-in{margin-top:4px;font-size:13.5px;color:#C9D3F2}
+#dg-wrap .dg-km table{width:100%;margin-top:12px;border-collapse:collapse;background:#fff;color:#0F1729;border-radius:12px;overflow:hidden;font-size:15px}
+#dg-wrap .dg-km th,#dg-wrap .dg-km td{padding:10px 8px;border-bottom:1px solid #E3E8F5;text-align:center;font-variant-numeric:tabular-nums}
+#dg-wrap .dg-km tr:last-child th,#dg-wrap .dg-km tr:last-child td{border-bottom:0}
+#dg-wrap .dg-km{word-break:keep-all}
+#dg-wrap .dg-km th,#dg-wrap .dg-km td:nth-child(2){white-space:nowrap}
+@media(max-width:359px){#dg-wrap .dg-km table{font-size:13.5px}#dg-wrap .dg-km th,#dg-wrap .dg-km td{padding:9px 4px}#dg-wrap .dg-km td small{font-size:11.5px;white-space:normal}#dg-wrap .dg-go{font-size:16px}}
+#dg-wrap .dg-km th{width:27%;background:#EEF2FC;color:#16245C;font-weight:800}
+#dg-wrap .dg-km td:nth-child(2){font-weight:700}
+#dg-wrap .dg-km td small{font-size:12.5px;color:#5B6478;font-weight:500;white-space:nowrap}
+#dg-wrap .dg-km-rest{margin-top:7px;font-size:12.5px;color:#C9D3F2;text-align:center}
+#dg-wrap .dg-km dl{margin-top:12px;font-size:14px;line-height:1.55}
+#dg-wrap .dg-km dt{float:left;clear:left;width:42px;color:#FFD84D;font-weight:800}
+#dg-wrap .dg-km dd{margin-left:42px;margin-bottom:5px;text-wrap:pretty}
+#dg-wrap .dg-km dd a{color:#fff;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 #dg-wrap .dg-img img{display:block;width:100%;height:auto}
 #dg-wrap .dg-go{display:block;margin:12px 14px 4px;padding:15px 12px;border-radius:14px;background:#D21F26;color:#fff;font-size:18px;font-weight:800;text-align:center;text-decoration:none;letter-spacing:-.02em}
 #dg-wrap .dg-go:hover{background:#B3161C}
@@ -6555,30 +6575,54 @@ Object.keys(FORM_CONFIG).forEach(function(id){
 </style>
 <div id="dg-wrap" role="dialog" aria-label="국·수·영 무료 진단평가 신청">
   <div class="dg">
+    <div class="dg-scroll">
+    <!-- 2026-12-27 김엄마관리형독서실 학생용 1차 진단 모의고사(1/2 토) 안내 — 사모님 요청. 1/2 13:30 자동 종료 -->
+    <section class="dg-km" aria-label="김엄마 학생 1차 진단 모의고사 1월 2일 안내">
+      <span class="dg-km-tag">김엄마관리형독서실 학생</span>
+      <h3>1차 진단 모의고사 <b>1월 2일(토)</b></h3>
+      <p class="dg-km-in">오후 1시 30분 시작 · <b>13:10까지 입실 완료</b> · 응시료 무료</p>
+      <table>
+        <tr><th>1교시 국어</th><td>13:30 ~ 14:50</td><td><small>80분</small></td></tr>
+        <tr><th>2교시 수학</th><td>15:00 ~ 16:40</td><td><small>100분</small></td></tr>
+        <tr><th>3교시 영어</th><td>16:50 ~ 18:00</td><td><small>70분 · 듣기 포함</small></td></tr>
+      </table>
+      <p class="dg-km-rest">쉬는 시간 14:50 ~ 15:00 · 16:40 ~ 16:50</p>
+      <dl>
+        <dt>장소</dt><dd>같은 건물 6층 대치독한수능학원 대강의실<br>(엘리베이터 타고 6층 대강의실로 오세요)</dd>
+        <dt>안내</dt><dd>김엄마 학생들의 상담을 우선으로 진행합니다. 상담 일정을 빨리 잡을 수 있도록 가급적 1차 시험 응시를 권합니다. (2차는 추후 공지)</dd>
+        <dt>문의</dt><dd><a href="tel:01064635830">010-6463-5830</a></dd>
+      </dl>
+    </section>
     <a class="dg-img" href="https://forms.gle/39K28ftCLr7FS15v5" target="_blank" rel="noopener"><img src="images/diag-popup.webp?v=1226" width="1600" height="2000" alt="대치독한수능학원 국·수·영 무료 진단평가 — 예비고3·N수 대상, 2026.12.27(일)~12.31(목), 신청은 이 그림을 누르세요. 문의 010-6463-5830"></a>
-    <a class="dg-go" href="https://forms.gle/39K28ftCLr7FS15v5" target="_blank" rel="noopener">무료 진단평가 신청하기 →</a>
+    </div>
+    <a class="dg-go" href="https://forms.gle/39K28ftCLr7FS15v5" target="_blank" rel="noopener">12/27~31 무료 진단평가 신청하기 →</a>
     <div class="dg-bar"><label><input type="checkbox" id="dg-today"> 오늘 하루 보지 않기</label><button type="button" id="dg-x">닫기 ✕</button></div>
   </div>
 </div>
 <script>
 (function(){
-  var END=new Date('2026-12-31T18:00:00+09:00'), K='dgHide';
+  // POSTER_END = 12/27~31 포스터·구글 폼 신청 끝, END = 1/2 김엄마 학생 시험 시작(전체 끝)
+  var POSTER_END=new Date('2026-12-31T18:00:00+09:00'), END=new Date('2027-01-02T13:30:00+09:00'), K='dgHide';
   if(new Date()>END) return;
+  var w0=document.getElementById('dg-wrap');
+  if(new Date()>POSTER_END){ w0.querySelector('.dg-img').style.display='none'; w0.querySelector('.dg-go').style.display='none'; }
+  window.dgOpen=function(){ w0.style.display='flex'; };
   var d=new Date(), today=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(), hide=null;
   try{hide=localStorage.getItem(K);}catch(e){}
-  if(hide===today) return;
-  var w=document.getElementById('dg-wrap');
+  var w=w0;
   function close(){ if(document.getElementById('dg-today').checked){ try{localStorage.setItem(K,today);}catch(e){} } w.style.display='none'; }
   document.getElementById('dg-x').onclick=close;
   w.addEventListener('click',function(e){ if(e.target===w) close(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && w.style.display==='flex'){ e.stopImmediatePropagation(); close(); } },true);
-  w.style.display='flex';
+  if(hide!==today) w.style.display='flex';
 })();
 </script>
-<!-- 2026-12-26 무료 진단평가 신청 버튼 (팝업을 닫았거나 안 뜬 분도 누를 수 있게, 12/31 18시 자동 종료) -->
+<!-- 2026-12-26 무료 진단평가 안내 버튼 (누르면 위 팝업이 다시 열림, 1/2 13:30 자동 종료) -->
 <style>#dg-pill{position:fixed;right:12px;bottom:20px;z-index:998;display:none;padding:13px 18px;border-radius:999px;background:#D21F26;color:#fff;font:800 15px/1.2 'Pretendard','Noto Sans KR',sans-serif;letter-spacing:-.02em;text-decoration:none;box-shadow:0 8px 24px rgba(210,31,38,.35)}#dg-pill:hover{background:#B3161C}#dg-pill small{display:block;font-size:11px;font-weight:600;opacity:.9;margin-bottom:2px}</style>
-<a id="dg-pill" href="https://forms.gle/39K28ftCLr7FS15v5" target="_blank" rel="noopener"><small>대치독한수능학원 · 12/27~31</small>무료 진단평가 신청 →</a>
-<script>(function(){if(new Date()<=new Date('2026-12-31T18:00:00+09:00'))document.getElementById('dg-pill').style.display='block';})();</script>
+<a id="dg-pill" href="#" role="button"><small id="dg-pill-s">12/27~31 · 김엄마 학생 1/2(토)</small>무료 진단평가 안내 →</a>
+<script>(function(){var p=document.getElementById('dg-pill'),n=new Date();if(n>new Date('2027-01-02T13:30:00+09:00'))return;
+if(n>new Date('2026-12-31T18:00:00+09:00'))document.getElementById('dg-pill-s').textContent='김엄마 학생 · 1/2(토) 13:30';
+p.onclick=function(e){e.preventDefault();if(window.dgOpen)window.dgOpen();};p.style.display='block';})();</script>
 </body>
    
 </html>

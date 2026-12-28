@@ -5418,12 +5418,17 @@ async function handleBrandFormSubmit(e) {
   }
 
   try {
-    await fetch(cfg.url, {
+    /* 서버 답이 늦으면 「처리 중…」에 멈춘 것처럼 보여 두 번 신청하는 일이 있어(12/29),
+       15초까지만 기다리고 완료 화면으로 넘어갑니다. 요청은 이미 떠난 뒤라 대개 그대로 접수됩니다. */
+    const 보냄 = fetch(cfg.url, {
       method: 'POST',
       mode: 'no-cors',
+      keepalive: true,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
     });
+    보냄.catch(function(err){ console.warn('신청 전송 응답 실패:', err); });
+    await Promise.race([보냄, new Promise(function(done){ setTimeout(done, 15000); })]);
     // 고3·내신·N수 신청 시트는 경로 칸이 없어 '알게된경로' 탭에도 따로 기록 (예비고1관은 자체 저장)
     if (cfg.url !== URL_PREHS && data.referralSource) {
       fetch(URL_PREHS, {

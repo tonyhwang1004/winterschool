@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>시계</title>
+<style>html,body{height:100%;margin:0;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
+#t{font-size:21vw;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}#d{font-size:4vw;color:#aaa;margin-top:3vh}</style></head>
+<body><div id="t"></div><div id="d"></div>
+<script>
+var p=function(n){return String(n).padStart(2,'0')},W='일월화수목금토';
+function tick(){var n=new Date();
+t.textContent=p(n.getHours())+':'+p(n.getMinutes())+':'+p(n.getSeconds());
+d.textContent=(n.getMonth()+1)+'월 '+n.getDate()+'일 ('+W[n.getDay()]+')';
+setTimeout(tick,1000-n.getMilliseconds())}
+tick();
+// 화면 꺼짐 방지(지원하는 기기만)
+function wl(){navigator.wakeLock&&navigator.wakeLock.request('screen').catch(function(){})}
+wl();document.addEventListener('visibilitychange',wl);
+</script></body></html>

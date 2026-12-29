@@ -1,0 +1,204 @@
+/* 김엄마 송도점 리뉴얼 (2026-12-30) — 디자인만 덮어쓰는 파일.
+   이 파일 연결 한 줄만 빼면 예전 디자인으로 그대로 돌아갑니다. 문구·신청 기능은 건드리지 않습니다. */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap');
+
+:root {
+    --primary: #10244a;
+    --primary-light: #2a4374;
+    --primary-dark: #0a1730;
+    --academy-primary: #10244a;
+    --academy-light: #2a4374;
+    --academy-dark: #0a1730;
+    --academy-accent: #b08d4c;
+    --accent: #b08d4c;
+    --text-dark: #141b2b;
+    --text-muted: #4d5565;
+    --text-light: #7b8290;
+    --bg-soft: #f6f3ec;
+    --warm-white: #fbf9f5;
+    --border: #e3ddd0;
+    --shadow-sm: 0 1px 2px rgba(16, 36, 74, .05);
+    --shadow: 0 1px 2px rgba(16, 36, 74, .04), 0 8px 24px rgba(16, 36, 74, .05);
+    --shadow-lg: 0 2px 4px rgba(16, 36, 74, .05), 0 18px 40px rgba(16, 36, 74, .09);
+    --transition: all .35s cubic-bezier(.2, .7, .2, 1);
+    --r-gold: #b08d4c;
+    --r-gold-text: #7d5f24;      /* 흰·아이보리 바탕 글자용 (대비 5.6:1) */
+    --r-line: #e3ddd0;
+    --r-ivory: #f6f3ec;
+    --r-serif: 'Noto Serif KR', 'Nanum Myeongjo', 'AppleMyungjo', serif;
+}
+
+body { line-height: 1.75; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body ::selection { background: #10244a; color: #fff; }
+body :focus-visible { outline: 2px solid var(--r-gold); outline-offset: 3px; }
+
+/* ───── 머리 메뉴 ───── */
+body .nav { padding: 18px 40px; background: rgba(255, 255, 255, .92); backdrop-filter: blur(14px); border-bottom: 1px solid transparent; }
+body .nav.scrolled { padding: 13px 40px; background: rgba(255, 255, 255, .96); box-shadow: none; border-bottom-color: var(--r-line); }
+body .nav-logo { font-family: var(--r-serif); font-weight: 700; font-size: 19px; color: var(--primary); letter-spacing: -.3px; }
+body .nav-links { gap: 26px; }
+body .nav-links a { color: #3a4252; font-size: 14px; letter-spacing: 0; }
+body .nav-links a::after { height: 1px; background: var(--r-gold); }
+body .nav-links a.academy-link,
+body .nav.scrolled .nav-links a.academy-link { background: none; color: var(--primary); border: 1px solid var(--primary); border-radius: 2px; padding: 5px 12px; }
+body .nav-links a.academy-link:hover,
+body .nav.scrolled .nav-links a.academy-link:hover { background: var(--primary); color: #fff; }
+
+/* 실시간 접수 띠 */
+body .live-feed-bar { background: #0a1730; border-bottom: 1px solid rgba(176, 141, 76, .35); }
+body .live-badge { background: none; border: 1px solid var(--r-gold); color: #e2c98f; border-radius: 2px; letter-spacing: 1.5px; box-shadow: none; animation: none; }
+
+/* ───── 첫 화면 ───── */
+body .hero { min-height: min(100vh, 780px); background: var(--r-ivory); justify-content: flex-start; padding: 130px 40px 80px; }
+body .hero-bg { background: none; }
+body .hero-overlay { display: none; }
+body .hero-content { max-width: 1200px; width: 100%; margin: 0 auto; text-align: left; padding: 0; }
+body .hero-badge { background: none; border: 0; border-radius: 0; padding: 0; margin-bottom: 26px; }
+body .hero-badge::before { content: ''; width: 36px; height: 1px; background: var(--r-gold); }
+body .hero-badge span { color: var(--r-gold-text); font-size: 13px; letter-spacing: 3px; font-weight: 600; }
+body .hero-title { font-family: var(--r-serif); font-weight: 700; color: var(--primary); font-size: clamp(34px, 5vw, 60px); line-height: 1.28; letter-spacing: -1.5px; margin-bottom: 44px; }
+body .hero-title .highlight { color: var(--primary); }
+body .hero-title .highlight::after { height: 1px; bottom: 2px; background: var(--r-gold); z-index: 0; }
+body .hero-buttons { justify-content: flex-start; gap: 10px; }
+body .hero-buttons .btn { min-width: 0; flex: 0 0 auto; padding: 14px 16px; font-size: 14.5px; }
+body .hero-scroll { color: var(--text-light); left: 40px; transform: none; letter-spacing: 3px; }
+
+@media (min-width: 1000px) {
+    body .hero-content { max-width: 1200px; }
+    body .hero-title, body .hero-badge { max-width: 54%; }
+    body .hero-buttons { max-width: 58%; gap: 8px; }
+    body .hero-title { font-size: clamp(38px, 4.1vw, 56px); }
+    /* 실제 8층 자습실 사진 — 원본이 800px라 화면 가득 채우지 않고 액자로 둠 */
+    body .hero-bg { left: auto; top: 50%; right: max(40px, calc((100vw - 1200px) / 2)); width: min(40vw, 520px); height: auto; aspect-ratio: 800 / 513;
+        transform: translateY(-46%); background: url('/images/8f-study-3.png.png') center / cover no-repeat; border-radius: 3px;
+        box-shadow: 0 24px 60px rgba(16, 36, 74, .18); animation: rFade 1.2s ease-out .2s both; }
+    body .hero-bg { outline: 1px solid rgba(176, 141, 76, .7); outline-offset: 12px; }
+}
+@keyframes rFade { from { opacity: 0; transform: translateY(-43%); } to { opacity: 1; transform: translateY(-46%); } }
+
+/* ───── 버튼 ───── */
+body .btn { border-radius: 3px; font-weight: 600; letter-spacing: -.1px; padding: 15px 28px; box-shadow: none; transition: background-color .25s, color .25s, border-color .25s, transform .25s; }
+body .btn:hover { transform: translateY(-1px); box-shadow: none; }
+body .btn:active { transform: translateY(0); }
+body .btn-primary, body .btn-academy { background: var(--primary); color: #fff; border: 1px solid var(--primary); }
+body .btn-primary:hover, body .btn-academy:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+body .btn-outline, body .btn-outline-dark, body .btn-academy-outline { background: #fff; color: var(--primary); border: 1px solid #c9c2b3; }
+body .btn-outline:hover, body .btn-outline-dark:hover, body .btn-academy-outline:hover { background: #fff; color: var(--primary); border-color: var(--primary); }
+
+/* ───── 사업 고르기 탭 ───── */
+body .biz-tabs { background: rgba(255, 255, 255, .96); border-bottom: 1px solid var(--r-line); box-shadow: none; }
+body .biz-tab { border-radius: 2px; border-color: transparent; background: none; color: var(--text-muted); font-weight: 600; box-shadow: none; }
+body .biz-tab:hover { border-color: transparent; color: var(--primary); }
+body .biz-tab.is-on { background: none; color: var(--primary); border-color: transparent; box-shadow: inset 0 -2px 0 var(--r-gold); }
+body .biz-tab.is-on::before { display: none; }
+
+/* ───── 구역 공통 ───── */
+body .section { padding: 104px 40px; }
+body .section-header { margin-bottom: 60px; }
+body .section-label { color: var(--r-gold-text); font-size: 12px; font-weight: 600; letter-spacing: 3.5px; margin-bottom: 18px; display: inline-flex; align-items: center; gap: 14px; }
+body .section-label::before, body .section-label::after { content: ''; width: 28px; height: 1px; background: var(--r-gold); opacity: .7; }
+body .section-title { font-family: var(--r-serif); font-weight: 700; color: var(--primary); letter-spacing: -1px; line-height: 1.35; font-size: clamp(27px, 3.4vw, 40px); }
+body .section-desc { font-size: 16.5px; color: var(--text-muted); word-break: keep-all; }
+
+/* 바탕: 흰색과 아이보리를 번갈아 */
+body .pricing-section-8f, body .pricing-section-7f, body .management-brand, body .reviews-brand, body #blogFeed, body #kimmom-now { background: var(--r-ivory) !important; }
+body .app-features-brand, body .penalty-brand, body .gallery-section-white, body .application-section-brand, body .brand-section { background: #fff; }
+
+/* ───── 특징 카드 (이모지 대신 번호) ───── */
+body .brand-features, body .features-grid { counter-reset: r; }
+body .brand-feature-item, body .feature-card { counter-increment: r; background: #fff; border: 1px solid var(--r-line); border-radius: 4px; box-shadow: none; text-align: left; padding: 30px 28px; transition: border-color .3s, transform .3s, box-shadow .3s; }
+body .brand-feature-item:hover, body .feature-card:hover { transform: translateY(-3px); border-color: #c9b78c; box-shadow: var(--shadow); }
+body .brand-feature-icon, body .feature-icon { font-size: 0; width: auto; height: auto; background: none; border-radius: 0; margin: 0 0 18px; display: block; box-shadow: none; }
+body .brand-feature-icon::before, body .feature-icon::before { content: counter(r, decimal-leading-zero); font: 600 15px/1 var(--r-serif); color: var(--r-gold-text); letter-spacing: 1px; padding-bottom: 12px; border-bottom: 1px solid var(--r-gold); display: inline-block; }
+body .brand-feature-item h4, body .feature-title { font-size: 18px; font-weight: 700; color: var(--primary); letter-spacing: -.3px; }
+body .brand-feature-item p, body .feature-desc { font-size: 14.5px; color: var(--text-muted); word-break: keep-all; }
+
+/* ───── 시설 사진 ───── */
+body .gallery-item-large { border-radius: 3px; box-shadow: none; }
+body .gallery-item-large:hover { transform: none; box-shadow: var(--shadow-lg); }
+body .gallery-item-large img { transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+body .gallery-item-large:hover img { transform: scale(1.035); }
+
+/* ───── 관리 카드 ───── */
+body .management-card { border-radius: 4px; border: 1px solid var(--r-line); box-shadow: none; }
+body .management-card:hover { transform: none; box-shadow: var(--shadow); }
+body .management-header { background: #fff; color: var(--primary); padding: 30px 32px 22px; border-top: 2px solid var(--primary); border-bottom: 1px solid var(--r-line); gap: 0; }
+body .management-icon { display: none; }
+body .management-title { font-family: var(--r-serif); font-size: 21px; letter-spacing: -.4px; }
+body .management-subtitle { color: var(--r-gold-text); opacity: 1; font-size: 13.5px; }
+body .management-content { padding: 26px 32px 30px; }
+body .management-list li { color: #3f4757; padding-left: 22px; margin-bottom: 11px; }
+body .management-list li::before { content: ''; top: .72em; width: 9px; height: 1px; background: var(--r-gold); }
+body .management-list li.warning::before { content: ''; background: #c98a1a; height: 2px; }
+body .management-list li.danger::before { content: ''; background: #b3261e; height: 2px; }
+body .management-list li.danger { color: #8f1f19; }
+body .deng { border-radius: 4px; background: #0f2147; }
+
+/* ───── 벌점 ───── */
+body .penalty-level, body .rules-card { border-radius: 4px; box-shadow: none; border: 1px solid var(--r-line); }
+body .penalty-level:hover, body .rules-card:hover { transform: none; box-shadow: var(--shadow); }
+body .penalty-points { font-family: var(--r-serif); }
+
+/* ───── 후기 ───── */
+body .review-card { border-radius: 4px; border: 1px solid var(--r-line); box-shadow: none; }
+body .review-card:hover { transform: none; box-shadow: var(--shadow); }
+body .review-avatar { border-radius: 50%; background: #fff; color: var(--primary); border: 1px solid var(--r-gold); font-family: var(--r-serif); box-shadow: none; }
+body .review-badge { border-radius: 2px; background: none; color: var(--r-gold-text); border: 1px solid #cdb98a; font-weight: 600; }
+body .review-card .review-quote-mark { font-family: var(--r-serif); color: var(--r-gold); opacity: .35; }
+body .review-content { color: #3a4252; }
+
+/* ───── 이용료 ───── */
+body .pricing-info, body .pricing-table-wrapper { border-radius: 4px; box-shadow: none; border: 1px solid var(--r-line); }
+body .pricing-table th:first-child, body .pricing-table th:last-child { border-radius: 0; }
+
+/* ───── 신청서 ───── */
+body .application-form-container { border-radius: 4px; box-shadow: var(--shadow); border: 1px solid var(--r-line); border-top: 2px solid var(--primary); }
+body .apply-type-btn { border-radius: 3px; box-shadow: none; }
+body .form-input, body .form-select, body .brand-form .form-textarea { border-radius: 3px; border: 1px solid #cfc8ba; background: #fff; transition: border-color .2s, box-shadow .2s; }
+body .form-input:hover, body .form-select:hover, body .brand-form .form-textarea:hover { border-color: #a79f8f; }
+body .form-input:focus, body .form-select:focus, body .brand-form .form-textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(16, 36, 74, .12); outline: 0; }
+body .brand-form .form-submit, body .application-section-academy .brand-form .form-submit { border-radius: 3px; background: var(--primary); box-shadow: none; letter-spacing: .5px; transition: background-color .25s, transform .25s; }
+body .brand-form .form-submit:hover, body .application-section-academy .brand-form .form-submit:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: none; }
+
+/* ───── 블로그 글 ───── */
+body .bf-card { border-radius: 4px; box-shadow: none; border: 1px solid var(--r-line); }
+
+/* ───── 오시는 길·바닥글 ───── */
+body .location { background: #0a1730; }
+body .location h2 { color: #fff; font-family: var(--r-serif); letter-spacing: -1px; }
+body .location-icon { background: none; border: 1px solid rgba(176, 141, 76, .6); border-radius: 50%; font-size: 18px; }
+body .footer { background: #070f20; border-top: 1px solid rgba(176, 141, 76, .3); }
+body .footer-logo { font-family: var(--r-serif); }
+
+/* 방문자 현황 */
+body .visitor-counter { border-radius: 4px; background: #0a1730; border: 1px solid rgba(176, 141, 76, .4); box-shadow: var(--shadow-lg); }
+
+/* ───── 스크롤하면 부드럽게 나타나기 (renewal.js가 r-on을 붙임) ───── */
+body .r-in.r-in { opacity: 0; transform: translateY(18px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--r-d, 0s); }
+body .r-in.r-on { opacity: 1; transform: none; }
+@media print { body .r-in.r-in { opacity: 1 !important; transform: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+    body .r-in.r-in { opacity: 1; transform: none; transition: none; }
+    body .hero-bg, body .hero-title, body .hero-badge, body .hero-buttons { animation: none; }
+}
+
+/* ───── 휴대폰 ───── */
+@media (max-width: 999px) {
+    body .hero { min-height: 0; padding: 124px 22px 64px; }
+    body .hero-scroll { display: none; }
+    body .hero-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+    body .hero-buttons .btn { width: auto; max-width: none; text-align: center; padding: 14px 8px; }
+    /* 사진은 글 아래에 */
+    body .hero { flex-direction: column; align-items: stretch; }
+    body .hero-bg { position: relative; order: 2; width: 100%; height: auto; aspect-ratio: 800 / 513; margin-top: 40px;
+        background: url('/images/8f-study-3.png.png') center / cover no-repeat; border-radius: 3px; }
+}
+@media (max-width: 768px) {
+    body .nav, body .nav.scrolled { padding: 14px 20px; }
+    body .section { padding: 72px 20px; }
+    body .section-header { margin-bottom: 40px; }
+    body .section-label::before, body .section-label::after { width: 18px; }
+    body .brand-feature-item { padding: 24px 16px; }
+    body .management-header { padding: 24px 22px 18px; }
+    body .management-content { padding: 20px 22px 24px; }
+}

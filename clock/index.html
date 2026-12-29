@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>시계</title>
 <style>html,body{height:100%;margin:0;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
-#t{font-size:21vw;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}#d{font-size:3vw;color:#888;margin-top:3vh}#s{font-size:8vw;font-weight:700;color:#ffd54a;margin-bottom:3vh}#r{font-size:6vw;font-weight:600;margin-top:3vh}</style></head>
-<body><div id="s"></div><div id="t"></div><div id="r"></div><div id="d"></div>
+#t{font-size:18vw;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}#d{font-size:3vw;color:#888;margin-top:3vh}#h{margin-bottom:3vh;font-size:3.2vw;font-weight:700;color:#ccc;letter-spacing:.1em}#s{font-size:7vw;font-weight:700;color:#ffd54a;margin-bottom:3vh}#r{font-size:6vw;font-weight:600;margin-top:3vh}</style></head>
+<body><div id="h"></div><div id="s"></div><div id="t"></div><div id="r"></div><div id="d"></div>
 <script>
 var p=function(n){return String(n).padStart(2,'0')},W='일월화수목금토';
 function tick(){var n=new Date();
@@ -11,7 +11,7 @@ setTimeout(tick,1000-n.getMilliseconds())}
 tick();
 // 과목·시험 시간: 주소 뒤에 ?s=수학&t=13:00~14:40 처럼 붙이면 바뀜
 var q=new URLSearchParams(location.search);
-s.textContent=q.get('s')||'국어';r.textContent=q.get('t')||'18:50 ~ 20:10';
+h.textContent=q.get('h')||'대치독한 진단평가';s.textContent=q.get('s')||'국어';r.textContent=q.get('t')||'18:50 ~ 20:10';
 // 화면 꺼짐 방지(지원하는 기기만)
 function wl(){navigator.wakeLock&&navigator.wakeLock.request('screen').catch(function(){})}
 wl();document.addEventListener('visibilitychange',wl);

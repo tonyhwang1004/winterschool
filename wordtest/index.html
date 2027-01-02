@@ -1347,8 +1347,8 @@
 .wn-item { display: inline-block; background: var(--error-bg); color: var(--error); border-radius: 6px; padding: 3px 8px; font-size: 12px; margin: 2px; }
 
   /* ── 오프라인 시험지 새 양식 (2027-01-02, 사장님 엑셀 양식 · 유승리 단어 시험지 출력과 같은 모양) ── */
-  #printable { overflow-x: auto; border: none; padding: 0; background: transparent; }
-  .kx-sheet { box-sizing: border-box; min-width: 700px; background: #fff; color: #000; padding: 14px; margin: 0 0 14px; border: 1px solid #ddd; font-size: 10pt; line-height: 1.2;
+  #printable { overflow: hidden; border: none; padding: 0; background: transparent; }
+  .kx-sheet { box-sizing: border-box; width: 700px; background: #fff; color: #000; padding: 14px; margin: 0 0 14px; border: 1px solid #ddd; font-size: 10pt; line-height: 1.2;
     font-family: "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif; page-break-after: always; break-after: page; }
   .kx-sheet:last-child { page-break-after: auto; break-after: auto; }
   .kx-sheet .top { display: flex; justify-content: space-between; align-items: flex-end; }
@@ -1365,7 +1365,7 @@
   .kx-sheet .g td.e.s { font-size: 9.5pt; } .kx-sheet .g td.k.s { font-size: 7pt; line-height: 1.1; word-break: normal; } .kx-sheet .g td.k.t { font-size: 6pt; line-height: 1.1; word-break: normal; }
   .kx-sheet .g tr.m td { border-bottom-width: 1.75pt; }
   .kx-sheet .foot { margin-top: 4pt; font-size: 9pt; text-align: right; }
-  @media print { .kx-sheet { border: none !important; margin: 0 !important; padding: 6mm 6mm 0 !important; min-width: 0; } }
+  @media print { .kx-sheet { border: none !important; margin: 0 !important; padding: 6mm 6mm 0 !important; width: auto !important; zoom: 1 !important; } }
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 </head>
@@ -3115,7 +3115,13 @@ _allWords: [],
     let html = '';
     for (let p = 0; p < P; p++) html += page('영단어 시험지', p, false);
     for (let p = 0; p < P; p++) html += page('영단어 시험 답지', p, true);
-    document.getElementById('printable').innerHTML = html;
+    const box = document.getElementById('printable');
+    box.innerHTML = html;
+    // 화면에서는 종이(700px)를 칸 너비에 맞춰 줄여 보여 준다 — 오른쪽이 잘리지 않게. 인쇄 땐 아래 @media print 가 원래 크기로 되돌림
+    // (만드는 순간엔 이 칸이 아직 숨겨져 너비가 0 → 화면이 바뀐 다음에 잰다)
+    const fit = () => { const z = Math.min(1, (box.clientWidth || 700) / 700);
+      box.querySelectorAll('.kx-sheet').forEach(e => { e.style.zoom = z; }); };
+    setTimeout(fit, 0); setTimeout(fit, 300); window.onresize = fit;
   }
 
   function printTestSheet() {

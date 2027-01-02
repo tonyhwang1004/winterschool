@@ -1345,6 +1345,27 @@
 .wn-wrong-box { border: 1.5px solid var(--error); border-radius: 10px; padding: 14px; margin-bottom: 16px; }
 .wn-wrong-box h4 { font-size: 13px; margin-bottom: 8px; color: var(--error); }
 .wn-item { display: inline-block; background: var(--error-bg); color: var(--error); border-radius: 6px; padding: 3px 8px; font-size: 12px; margin: 2px; }
+
+  /* ── 오프라인 시험지 새 양식 (2027-01-02, 사장님 엑셀 양식 · 유승리 단어 시험지 출력과 같은 모양) ── */
+  #printable { overflow-x: auto; border: none; padding: 0; background: transparent; }
+  .kx-sheet { box-sizing: border-box; min-width: 700px; background: #fff; color: #000; padding: 14px; margin: 0 0 14px; border: 1px solid #ddd; font-size: 10pt; line-height: 1.2;
+    font-family: "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif; page-break-after: always; break-after: page; }
+  .kx-sheet:last-child { page-break-after: auto; break-after: auto; }
+  .kx-sheet .top { display: flex; justify-content: space-between; align-items: flex-end; }
+  .kx-sheet h2 { margin: 0; font-size: 24pt; font-weight: 700; line-height: 1.3; }
+  .kx-sheet .sub { font-size: 11pt; margin-top: 2pt; }
+  .kx-sheet .sc { text-align: right; } .kx-sheet .sc small { display: block; font-size: 10pt; font-weight: 700; } .kx-sheet .sc b { font-size: 17pt; }
+  .kx-sheet table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+  .kx-sheet th, .kx-sheet td { border: .75pt solid #000; padding: 0 4pt; overflow-wrap: anywhere; }
+  .kx-sheet .info { margin: 8pt 0 9pt; } .kx-sheet .info th { width: 13%; height: 25pt; font-size: 11pt; } .kx-sheet .info td { font-size: 12pt; font-weight: 700; text-align: center; }
+  .kx-sheet .cols { display: flex; gap: 5pt; }
+  .kx-sheet .g th { height: 22pt; font-size: 10pt; } .kx-sheet .g td { height: 31pt; }
+  .kx-sheet .g .n { width: 10%; text-align: center; padding: 0; } .kx-sheet .g .e { width: 36%; }
+  .kx-sheet .g td.e { font-size: 12pt; font-weight: 700; } .kx-sheet .g td.k { font-size: 9pt; word-break: keep-all; }
+  .kx-sheet .g td.e.s { font-size: 9.5pt; } .kx-sheet .g td.k.s { font-size: 7pt; line-height: 1.1; word-break: normal; } .kx-sheet .g td.k.t { font-size: 6pt; line-height: 1.1; word-break: normal; }
+  .kx-sheet .g tr.m td { border-bottom-width: 1.75pt; }
+  .kx-sheet .foot { margin-top: 4pt; font-size: 9pt; text-align: right; }
+  @media print { .kx-sheet { border: none !important; margin: 0 !important; padding: 6mm 6mm 0 !important; min-width: 0; } }
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 </head>
@@ -1938,33 +1959,7 @@
     </div>
 
     <!-- 인쇄 영역 -->
-    <div class="printable" id="printable">
-      <div class="ts-head">
-        <div class="ttl">김엄마관리형독서실 · 단어시험</div>
-        <div class="sub" id="p-floor-sub">VOCABULARY TEST</div>
-        <div class="ts-meta-grid">
-          <div>학생: <b id="p-name">-</b></div>
-          <div>좌석: <b id="p-seat">-</b></div>
-          <div>단어장: <b id="p-book">-</b></div>
-          <div>DAY: <b id="p-day">-</b></div>
-          <div>총문항: <b id="p-count">-</b></div>
-          <div>날짜: <b id="p-date">-</b></div>
-        </div>
-      </div>
-
-      <div class="ts-q-list" id="p-q-list">
-        <!-- JS로 문제 채워짐 -->
-      </div>
-
-      <!-- 정답표 (새 페이지로 인쇄됨) -->
-      <div class="ts-answer-key">
-        <h3>🔐 정답표 (교사용 — 학생에게는 잘라내고 주세요)</h3>
-        <div class="ak-grid" id="p-ak-grid"></div>
-        <div style="margin-top:10px; font-size:11px; color:#888;">
-          ※ 인쇄 시 정답표는 별도 페이지로 출력됩니다. 학생용 시험지만 떼어서 배부하세요.
-        </div>
-      </div>
-    </div>
+    <div class="printable" id="printable"><!-- JS(buildOfflineTestSheet)가 사장님 엑셀 양식(한 장 40문항)으로 채움 --></div>
   </div>
 
 
@@ -3090,50 +3085,37 @@ _allWords: [],
   // ※ 각 문제마다 정답 위치(①~④) 무작위, 오답 선지 3개도 무작위 셔플
   function buildOfflineTestSheet() {
     const s = state.student || {};
-    const seat = (s.seatType || '') + (s.seatNo ? ' ' + s.seatNo + '번' : '');
-
-    // 헤더 채우기
-    document.getElementById('p-floor-sub').textContent =
-      'VOCABULARY TEST · ' + (state.floor || '');
-    document.getElementById('p-name').textContent = s.name || '-';
-    document.getElementById('p-seat').textContent = seat || '-';
-    document.getElementById('p-book').textContent = getBookLabel(state.book);
-    document.getElementById('p-day').textContent = 'DAY ' + state.day;
-    document.getElementById('p-count').textContent = state.count + '문항';
     const d = new Date();
-    document.getElementById('p-date').textContent =
-      d.getFullYear() + '. ' + (d.getMonth()+1) + '. ' + d.getDate();
+    const dateStr = d.getFullYear() + '. ' + (d.getMonth()+1) + '. ' + d.getDate();
+    const nm = escapeHtml(s.name || '') + (s.seatNo ? '  (' + escapeHtml(String(s.seatNo).replace(/번$/, '')) + '번)' : '');
 
-    // 각 문항: 영단어만 (빈 줄에 한글 뜻 적기)
-    state.offlineSheet = state.words.map((w, idx) => {
-      return {
-        no: idx + 1,
-        en: w.en,
-        ko: w.ko        // 정답 (정답표용)
-      };
-    });
+    state.offlineSheet = state.words.map((w, idx) => ({ no: idx + 1, en: w.en, ko: w.ko }));
+    const w = state.offlineSheet, n = w.length, PER = 40;
 
-    // 문제 영역 렌더 — 영단어 + 빈 줄 (한글 답 적기)
-    const qList = document.getElementById('p-q-list');
-    qList.innerHTML = state.offlineSheet.map(q => {
-      return `
-        <div class="ts-q">
-          <div class="qno">${String(q.no).padStart(2,'0')}.</div>
-          <div class="qbody">
-            <div class="qword">${escapeHtml(q.en)}</div>
-            <div style="border-bottom:1.5px solid #444; height:28px; margin-top:8px;">&nbsp;</div>
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    // 학생용 답안란은 별도로 두지 않음 — 영단어 옆 빈 줄에 직접 적기
-
-    // 정답표 (교사용)
-    const ak = document.getElementById('p-ak-grid');
-    ak.innerHTML = state.offlineSheet.map(q =>
-      `<div class="ak">${String(q.no).padStart(2,'0')}. <b>${escapeHtml(q.ko)}</b></div>`
-    ).join('');
+    // 종이 모양 = 사장님 「김엄마 단어시험지 양식.xlsx」(2027-01-01): 한 장 40문항(왼쪽 1~20·오른쪽 21~40),
+    // 이름·날짜·단어장·범위 표, 5줄마다 굵은 줄. 답지는 같은 모양에 뜻을 채운 것. 유승리 「단어 시험지 출력」과 같은 모양.
+    const table = (a, key) => {
+      let h = '<table class="g"><tr><th class="n">번호</th><th class="e">영어</th><th>뜻</th></tr>';
+      for (let i = a; i < a + PER / 2; i++) {
+        const x = w[i], ko = x ? String(x.ko) : '';
+        h += '<tr' + ((i + 1) % 5 === 0 ? ' class="m"' : '') + '><td class="n">' + (x ? i + 1 : '') + '</td>'
+          + '<td class="e' + (x && /\S{13,}/.test(x.en) ? ' s' : '') + '">' + (x ? escapeHtml(x.en) : '') + '</td>'
+          + '<td class="k' + (ko.length > 55 ? ' t' : ko.length > 40 ? ' s' : '') + '">' + (x && key ? escapeHtml(ko) : '') + '</td></tr>';
+      }
+      return h + '</table>';
+    };
+    const P = Math.max(1, Math.ceil(n / PER));
+    const page = (title, p, key) =>
+      '<div class="kx-sheet"><div class="top"><div><h2>' + title + (P > 1 ? ' (' + (p + 1) + '/' + P + ')' : '') + '</h2>'
+      + '<div class="sub">뜻 쓰기 · ' + n + '문항</div></div><div class="sc"><small>맞은 개수</small><b>/ ' + n + '</b></div></div>'
+      + '<table class="info"><tr><th>이름</th><td>' + nm + '</td><th>날짜</th><td>' + dateStr + '</td></tr>'
+      + '<tr><th>단어장</th><td>' + escapeHtml(getBookLabel(state.book)) + '</td><th>범위</th><td>DAY ' + escapeHtml(String(state.day)) + '</td></tr></table>'
+      + '<div class="cols">' + table(p * PER, key) + table(p * PER + PER / 2, key) + '</div>'
+      + '<div class="foot">김엄마 관리형독서실 송도점</div></div>';
+    let html = '';
+    for (let p = 0; p < P; p++) html += page('영단어 시험지', p, false);
+    for (let p = 0; p < P; p++) html += page('영단어 시험 답지', p, true);
+    document.getElementById('printable').innerHTML = html;
   }
 
   function printTestSheet() {

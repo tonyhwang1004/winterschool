@@ -1347,6 +1347,7 @@
 .wn-item { display: inline-block; background: var(--error-bg); color: var(--error); border-radius: 6px; padding: 3px 8px; font-size: 12px; margin: 2px; }
 
   /* ── 오프라인 시험지 새 양식 (2027-01-02, 사장님 엑셀 양식 · 유승리 단어 시험지 출력과 같은 모양) ── */
+  #batch-print-area { overflow: hidden; }
   #printable { overflow: hidden; border: none; padding: 0; background: transparent; }
   .kx-sheet { box-sizing: border-box; width: 700px; background: #fff; color: #000; padding: 14px; margin: 0 0 14px; border: 1px solid #ddd; font-size: 10pt; line-height: 1.2;
     font-family: "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif; page-break-after: always; break-after: page; }
@@ -3083,17 +3084,13 @@ _allWords: [],
 
   // 시험지 빌드 - state.words 기반으로 문제·선택지·정답 만들기
   // ※ 각 문제마다 정답 위치(①~④) 무작위, 오답 선지 3개도 무작위 셔플
-  function buildOfflineTestSheet() {
-    const s = state.student || {};
-    const d = new Date();
-    const dateStr = d.getFullYear() + '. ' + (d.getMonth()+1) + '. ' + d.getDate();
-    const nm = escapeHtml(s.name || '') + (s.seatNo ? '  (' + escapeHtml(String(s.seatNo).replace(/번$/, '')) + '번)' : '');
-
-    state.offlineSheet = state.words.map((w, idx) => ({ no: idx + 1, en: w.en, ko: w.ko }));
-    const w = state.offlineSheet, n = w.length, PER = 40;
-
-    // 종이 모양 = 사장님 「김엄마 단어시험지 양식.xlsx」(2027-01-01): 한 장 40문항(왼쪽 1~20·오른쪽 21~40),
-    // 이름·날짜·단어장·범위 표, 5줄마다 굵은 줄. 답지는 같은 모양에 뜻을 채운 것. 유승리 「단어 시험지 출력」과 같은 모양.
+  // 종이 모양 = 사장님 「김엄마 단어시험지 양식.xlsx」(2027-01-01): 한 장 40문항(왼쪽 1~20·오른쪽 21~40),
+  // 이름·날짜·단어장·범위 표, 5줄마다 굵은 줄. 답지는 같은 모양에 뜻을 채운 것. 유승리 「단어 시험지 출력」과 같은 모양.
+  // 학생용 오프라인 시험지와 직원 일괄 출력이 함께 쓴다. info: {name, seat, book, range, date}
+  function kxSheets(info, w) {
+    const n = w.length, PER = 40, P = Math.max(1, Math.ceil(n / PER));
+    const seat = String(info.seat == null ? '' : info.seat).trim().replace(/번$/, '');
+    const nm = escapeHtml(info.name || '') + (seat ? '  (' + escapeHtml(seat) + '번)' : '');
     const table = (a, key) => {
       let h = '<table class="g"><tr><th class="n">번호</th><th class="e">영어</th><th>뜻</th></tr>';
       for (let i = a; i < a + PER / 2; i++) {
@@ -3104,24 +3101,35 @@ _allWords: [],
       }
       return h + '</table>';
     };
-    const P = Math.max(1, Math.ceil(n / PER));
     const page = (title, p, key) =>
       '<div class="kx-sheet"><div class="top"><div><h2>' + title + (P > 1 ? ' (' + (p + 1) + '/' + P + ')' : '') + '</h2>'
       + '<div class="sub">뜻 쓰기 · ' + n + '문항</div></div><div class="sc"><small>맞은 개수</small><b>/ ' + n + '</b></div></div>'
-      + '<table class="info"><tr><th>이름</th><td>' + nm + '</td><th>날짜</th><td>' + dateStr + '</td></tr>'
-      + '<tr><th>단어장</th><td>' + escapeHtml(getBookLabel(state.book)) + '</td><th>범위</th><td>DAY ' + escapeHtml(String(state.day)) + '</td></tr></table>'
+      + '<table class="info"><tr><th>이름</th><td>' + nm + '</td><th>날짜</th><td>' + escapeHtml(info.date) + '</td></tr>'
+      + '<tr><th>단어장</th><td>' + escapeHtml(info.book) + '</td><th>범위</th><td>' + escapeHtml(info.range) + '</td></tr></table>'
       + '<div class="cols">' + table(p * PER, key) + table(p * PER + PER / 2, key) + '</div>'
       + '<div class="foot">김엄마 관리형독서실 송도점</div></div>';
     let html = '';
     for (let p = 0; p < P; p++) html += page('영단어 시험지', p, false);
     for (let p = 0; p < P; p++) html += page('영단어 시험 답지', p, true);
-    const box = document.getElementById('printable');
-    box.innerHTML = html;
-    // 화면에서는 종이(700px)를 칸 너비에 맞춰 줄여 보여 준다 — 오른쪽이 잘리지 않게. 인쇄 땐 아래 @media print 가 원래 크기로 되돌림
-    // (만드는 순간엔 이 칸이 아직 숨겨져 너비가 0 → 화면이 바뀐 다음에 잰다)
-    const fit = () => { const z = Math.min(1, (box.clientWidth || 700) / 700);
-      box.querySelectorAll('.kx-sheet').forEach(e => { e.style.zoom = z; }); };
-    setTimeout(fit, 0); setTimeout(fit, 300); window.onresize = fit;
+    return html;
+  }
+  // 화면에서는 종이(700px)를 칸 너비에 맞춰 줄여 보여 준다 — 오른쪽이 잘리지 않게. 인쇄 땐 @media print 가 원래 크기로 되돌림.
+  // (만드는 순간엔 칸이 아직 숨겨져 너비가 0 → 화면이 바뀐 다음에 잰다)
+  function kxFit() {
+    document.querySelectorAll('.kx-sheet').forEach(e => {
+      const bw = e.parentElement.clientWidth; if (bw) e.style.zoom = Math.min(1, bw / 700);
+    });
+  }
+  window.addEventListener('resize', kxFit);
+
+  function buildOfflineTestSheet() {
+    const s = state.student || {};
+    const d = new Date();
+    state.offlineSheet = state.words.map((w, idx) => ({ no: idx + 1, en: w.en, ko: w.ko }));
+    document.getElementById('printable').innerHTML = kxSheets({
+      name: s.name, seat: s.seatNo, book: getBookLabel(state.book), range: 'DAY ' + state.day,
+      date: d.getFullYear() + '. ' + (d.getMonth()+1) + '. ' + d.getDate() }, state.offlineSheet);
+    setTimeout(kxFit, 0); setTimeout(kxFit, 300);
   }
 
   function printTestSheet() {
@@ -3793,61 +3801,6 @@ _allWords: [],
   }
 
 
-  // 문항 수에 따른  // 문항 수에 따른 동적 레이아웃 계산 (A4 한 페이지에 꽉 차도록)
-  // count: 문항 수
-  // isAnswer: 정답표면 true (영어+한글 한 줄), false면 시험지 (영어+빈줄)
-  
- /* 정답표 — 여기 세 줄만 고치면 된다.
-      AK_FONT   글씨 크기. 키우면 커지고 그만큼 장수가 는다.
-      AK_ROW_H  한 줄 높이. 글씨의 1.5배쯤이면 눌리지 않는다.
-      AK_USABLE 한 장에 쓸 수 있는 높이(px).
-
-    ⚠ AK_USABLE 를 넉넉히 잡으면 A4 를 넘쳐 잘린다.
-      전에는 1238px 로 잡혀 있었는데 A4 높이가 1122px(297mm) 이다.
-      @page 여백 4mm, 종이 안쪽 여백 3mm, 머리말(제목·학생정보·줄) 을 빼면
-      실제로 쓸 수 있는 건 1000px 안팎이다. 뜻이 길어 두 줄이 되는 칸도
-      있다.
-
-    실제로 A4 로 뽑아 재 봤다 (김민서 day 2-5 · 160단어).
-      지금  머리 97px + 내용 1200px = 1297px  vs 종이 안쪽 1108px → 189px 넘침(잘림)
-      고침  머리 97px + 내용  949px = 1046px                      → 62px 남음
-    뜻이 길어 두 줄이 되는 칸이 한 장에 8~9개 생겨서, 예산보다 50px 쯤 더
-    쓴다. 그래서 900px 로 잡았다. (2026-10-22) */
- const AK_FONT   = 14;
- const AK_ROW_H  = 22;
- const AK_USABLE = 900;   /* 실측으로 맞춘 값 — 아래 메모 참고 */
-
- function computeLayout(count, isAnswer) {
-
-     if (isAnswer) {
-       /* 정답표 — 글씨 크기를 먼저 정하고, 모자라면 장수를 늘린다.
-          전에는 거꾸로였다. 무조건 1장에 넣느라 행높이를 역산해서
-          단어가 많으면 글씨가 8px 까지 줄었다.
-            40단어(1개씩)  → 13px
-           160단어(4개씩)  → 10px   ← 7층 49번 김민서 학생이 이 경우
-           320단어(8개씩)  →  8px
-          선생님이 채점하며 보는 종이다. 한두 장 더 쓰는 편이 낫다.
-          (2026-10-22 · 학생 요청으로 고침) */
-       const cols = 2;
-       const akRowH = AK_ROW_H;
-       const perCol = Math.max(1, Math.floor(AK_USABLE / akRowH));
-       const perPage = perCol * cols;
-       const pages = Math.max(1, Math.ceil(count / perPage));
-       return { cols, perCol, fontSize: AK_FONT, padding: 0, lineHeight: 1.3,
-                marginBetween: 0, akRowH, pages, perPage };
-     }
-
-     // 시험지: 50단어/페이지, 2컬럼, 행높이 39px 고정
-     const pages = Math.ceil(count / 50);
-     const perPage = Math.ceil(count / pages);
-     const cols = 2;
-     const perCol = Math.ceil(perPage / cols);
-     const rowHeightPx = 39;
-     return { cols, perCol,
-              fontSize: 16, numSize: 12, padding: 0, minHeight: 18,
-              marginBetween: 0, rowHeightPx, pages, perPage };
-   }
-
   // 인쇄 영역 렌더링
   function renderBatchPrintOutput(sheets) {
     const area = document.getElementById('batch-print-area');
@@ -3881,105 +3834,11 @@ _allWords: [],
           '</div>';
       }
 
-      // 출제할 단어: 단어장의 모든 단어를 무작위 셔플 (제한 없이 전체)
-      const shuffled = words.slice();
-      const count = shuffled.length;
-      const selected = shuffled;
-
-      // ─── 동적 레이아웃 계산 ───
-      // A4 약 250mm 높이 - 헤더/푸터 약 35mm = 약 215mm 사용 가능
-      // 문항 수에 따라 컬럼/폰트/간격을 자동으로 조정해 한 페이지에 꽉 차게
-      const layout = computeLayout(count, /*isAnswer*/ false);
-      const akLayout = computeLayout(count, /*isAnswer*/ true);
-
-      // 시험지: 줄 단위 항목
-      // marginBottom으로 항목 간 간격을 추가해 페이지 꽉 채우기
-      // ─── 시험지 페이지 생성 (1장 또는 2장 자동) ───
-      const sheetPages = [];
-      for (let p = 0; p < layout.pages; p++) {
-        const start = p * layout.perPage;
-        const end = Math.min(start + layout.perPage, count);
-        const pageWords = selected.slice(start, end);
-        const pageLabel = layout.pages > 1 ? ' (' + (p + 1) + '/' + layout.pages + ')' : '';
-
-        const sheetItems = pageWords.map((w, i) => {
-          const no = String(start + i + 1).padStart(2, '0');
-          return '<div style="display: flex; gap: 5px; align-items: center; height: ' + layout.rowHeightPx + 'px; box-sizing: border-box; border-bottom: 1px dotted #ccc; break-inside: avoid;">' +
-                   '<span style="font-family: monospace; color: #888; font-size: ' + layout.numSize + 'px; min-width: 16px;">' + no + '.</span>' +
-                   '<b style="font-family: monospace; font-size: ' + layout.fontSize + 'px; min-width: 60px;">' + escapeHtml(w.en) + '</b>' +
-                   '<span style="flex: 1; border-bottom: 1px solid #ddd; height: 1px; margin: 0 4px;"></span>' +
-                 '</div>';
-        }).join('');
-
-        sheetPages.push(
-          '<div class="batch-sheet">' +
-            '<h2 style="margin: 0 0 3px; font-size: 17px; font-weight: 700;">김엄마관리형독서실 · 단어시험' + pageLabel + '</h2>' +
-            '<div style="font-size: 11px; color: #777; letter-spacing: 1px; margin-bottom: 4px;">VOCABULARY TEST · ' + escapeHtml(sch.floor) + '</div>' +
-            '<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 12px; font-size: 12px; margin-bottom: 4px;">' +
-              '<div>학생: <b>' + escapeHtml(sch.name) + '</b></div>' +
-              '<div>좌석: <b>' + escapeHtml(formatSeat(sch.seat)) + '</b></div>' +
-              '<div>날짜: <b>' + dateStr + '</b></div>' +
-              '<div>단어장: <b>' + escapeHtml(sch.book) + '</b></div>' +
-              '<div>DAY: <b>' + escapeHtml(s.dayLabel) + '</b></div>' +
-              '<div>총문항: <b>' + count + '</b></div>' +
-            '</div>' +
-            '<hr style="border: 0; border-top: 1.5px solid #333; margin: 3px 0 4px;">' +
-            '<div style="column-count: ' + layout.cols + '; column-gap: 12px; column-rule: 1px solid #ddd;">' +
-              sheetItems +
-            '</div>' +
-            (p === layout.pages - 1 ?
-              '<div style="margin-top: 5px; padding-top: 3px; border-top: 1px solid #ddd; font-size: 9px; color: #888;">' +
-                '※ 채점 후 틀린 번호를 시험지 맨 위에 적어주세요. (예: <b>오답: 1, 4, 7</b>)' +
-              '</div>' : '') +
-          '</div>'
-        );
-      }
-
-      // ─── 정답표 페이지 생성 (1장 또는 2장 자동) ───
-      const akPages = [];
-      for (let p = 0; p < akLayout.pages; p++) {
-        const start = p * akLayout.perPage;
-        const end = Math.min(start + akLayout.perPage, count);
-        const pageWords = selected.slice(start, end);
-        const pageLabel = akLayout.pages > 1 ? ' (' + (p + 1) + '/' + akLayout.pages + ')' : '';
-
-        const akItems = pageWords.map((w, i) => {
-          const no = String(start + i + 1).padStart(2, '0');
-          /* height 가 아니라 min-height 다 — 뜻이 길어 두 줄이 되는 칸이 있는데
-             높이를 못 박아 두면 아랫줄이 잘린다 (2026-10-22) */
-          return '<div style="min-height: ' + akLayout.akRowH + 'px; box-sizing: border-box; display: flex; gap: 4px; align-items: flex-start; padding: 2px 0; border-bottom: 1px dotted #ccc; break-inside: avoid;">' +
-                   '<span style="font-family: monospace; color: #888; font-size: ' + (akLayout.fontSize-2) + 'px; min-width: 18px;">' + no + '.</span>' +
-                   /* 영어는 줄바꿈 금지 — 전에는 'pick up' 이 'pick / up' 으로 쪼개졌다.
-                      뜻은 길면 다음 줄로 넘어가고, 줄 높이는 min-height 라 같이 늘어난다. */
-                   '<b style="font-family: monospace; font-size: ' + akLayout.fontSize + 'px; white-space: nowrap; flex: 0 0 auto;">' + escapeHtml(w.en) + '</b>' +
-                   '<span style="font-size: ' + (akLayout.fontSize-1) + 'px; color: #333; flex: 1 1 auto; word-break: keep-all;">' + escapeHtml(w.ko) + '</span>' +
-                 '</div>';
-        }).join('');
-
-        akPages.push(
-          '<div class="batch-sheet">' +
-            '<h2 style="margin: 0 0 3px; font-size: 17px; font-weight: 700;">김엄마관리형독서실 · 정답표' + pageLabel + '</h2>' +
-            '<div style="font-size: 11px; color: #777; letter-spacing: 1px; margin-bottom: 4px;">ANSWER KEY · ' + escapeHtml(sch.floor) + '</div>' +
-            '<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 12px; font-size: 12px; margin-bottom: 4px;">' +
-              '<div>학생: <b>' + escapeHtml(sch.name) + '</b></div>' +
-              '<div>좌석: <b>' + escapeHtml(formatSeat(sch.seat)) + '</b></div>' +
-              '<div>날짜: <b>' + dateStr + '</b></div>' +
-              '<div>단어장: <b>' + escapeHtml(sch.book) + '</b></div>' +
-              '<div>DAY: <b>' + escapeHtml(s.dayLabel) + '</b></div>' +
-              '<div>총문항: <b>' + count + '</b></div>' +
-            '</div>' +
-            '<hr style="border: 0; border-top: 1.5px solid #333; margin: 3px 0 4px;">' +
-            '<div style="column-count: ' + akLayout.cols + '; column-gap: 12px; column-rule: 1px solid #ddd;">' +
-              akItems +
-            '</div>' +
-          '</div>'
-        );
-      }
-
-      return sheetPages.join('') + akPages.join('');
+      return kxSheets({ name: sch.name, seat: sch.seat, book: sch.book, range: s.dayLabel, date: dateStr }, words);
     });
 
     area.innerHTML = parts.join('');
+    setTimeout(kxFit, 0); setTimeout(kxFit, 300);
   }
 
 
